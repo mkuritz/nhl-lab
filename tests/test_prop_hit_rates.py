@@ -84,10 +84,43 @@ def test_built_file_matches():
     eq("coverage last season present", d["coverage"]["with_last_season"] >= 800, True)
 
 
+
+def test_keep_last_good_hit_and_book():
+    import tempfile
+    from build_prop_hit_rates import keep_or_write, is_good_hit, is_good_book, load_existing
+
+    base = tempfile.mkdtemp()
+    hit_path = os.path.join(base, "prop_hit_rates.json")
+    book_path = os.path.join(base, "slate_book.json")
+    good_hit = {"players": {"1": {"pG": {"l5": [1, 5]}}}, "updated": "old"}
+    good_book = {"rows": {"a|pG|2026-12-01": {"price": -110, "implied": 0.52}}, "updated": "old"}
+    with open(hit_path, "w") as f:
+        json.dump(good_hit, f)
+    with open(book_path, "w") as f:
+        json.dump(good_book, f)
+
+    eq("reject empty hit, keep old", keep_or_write(hit_path, {"players": {}}, is_good_hit, "hit rates"), False)
+    eq("old hit still there", load_existing(hit_path)["updated"], "old")
+    eq("reject empty book, keep old", keep_or_write(book_path, {"rows": {}}, is_good_book, "book prices"), False)
+    eq("old book still there", load_existing(book_path)["updated"], "old")
+
+    new_hit = {"players": {"1": {"pG": {"l5": [2, 5]}}}, "updated": "new"}
+    new_book = {"rows": {"b|pG|2026-12-01": {"price": 150, "implied": 0.4}}, "updated": "new"}
+    eq("write good hit", keep_or_write(hit_path, new_hit, is_good_hit, "hit rates"), True)
+    eq("new hit saved", load_existing(hit_path)["updated"], "new")
+    eq("write good book", keep_or_write(book_path, new_book, is_good_book, "book prices"), True)
+    eq("new book saved", load_existing(book_path)["updated"], "new")
+
+    empty = os.path.join(base, "missing.json")
+    eq("no file + empty: fail without writing", keep_or_write(empty, {"rows": {}}, is_good_book, "book prices"), False)
+    eq("no empty file written", os.path.exists(empty), False)
+
+
 if __name__ == "__main__":
     test_windows_and_dashes()
     test_implied()
     test_draisaitl_from_logs()
     test_h2h_aliases_and_dedup()
     test_built_file_matches()
+    test_keep_last_good_hit_and_book()
     print("all passed")

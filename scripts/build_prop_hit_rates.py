@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import os
+import sys
+import tempfile
 import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -177,15 +179,14 @@ def fetch_props_nhl():
         with urllib.request.urlopen(url, timeout=30) as r:
             return json.load(r)
     except Exception as e:
-        print("props_nhl fetch skipped:", e)
+        print("props_nhl fetch failed:", e)
         return None
 
 
 def build_book_prices(props):
     """Compact prices for Lab lines only: ATG 0.5, Points 1+, SOG 3+."""
     if not props:
-        return {"updated": None, "rows": {}, "note": "No live board prices available when this preview file was built."}
-    # Prefer one row per player+market (main line first, then others for ladder).
+        return {"updated": None, "rows": {}, "note": "No live board prices available for this rebuild."}
     by_key = defaultdict(list)
     for row in props:
         day = et_date(row.get("time"))
@@ -203,7 +204,6 @@ def build_book_prices(props):
     for (nm, day), rows in by_key.items():
         for mk, market, line, thresh in wanted:
             chosen = None
-            # Prefer a row whose main line already matches, else any row in that market (ladder).
             same = [r for r in rows if r.get("market") == market and r.get("line") == line]
             pool = same or [r for r in rows if r.get("market") == market]
             for r in pool:
@@ -213,7 +213,6 @@ def build_book_prices(props):
             if not chosen:
                 continue
             if not chosen.get("book"):
-                # keep book anonymous if present on the main row
                 for r in pool:
                     if r.get("book"):
                         chosen["book"] = r["book"]
@@ -226,13 +225,12 @@ def build_book_prices(props):
     }
 
 
-def coverage(players):
+def coverage(players, data_dir):
     n = len(players)
     c = {k: {"l5": 0, "l10": 0, "season": 0, "last": 0, "h2h_any": 0} for k in MARKETS}
     l5_full = l10_full = 0
     last_n = 0
-    h2h_slate = 0
-    slate = load(os.path.join(DATA, "slate.json"))
+    slate = load(os.path.join(data_dir, "slate.json"))
     slate_pids = {str(r["pid"]) for r in slate["rows"]}
     slate_pairs = {(str(r["pid"]), r["opp"]) for r in slate["rows"]}
     for pid, rec in players.items():
@@ -253,9 +251,8 @@ def coverage(players):
     for pid, opp in slate_pairs:
         need += 1
         rec = players.get(pid) or {}
-        if (rec.get("pP") or rec.get("pG") or {}).get("h2h", {}).get(opp) or (
-            rec.get("pG", {}).get("h2h") or {}
-        ).get(opp):
+        h2h = ((rec.get("pG") or {}).get("h2h") or {})
+        if h2h.get(opp) or ((rec.get("pP") or {}).get("h2h") or {}).get(opp):
             have_h2h += 1
     return {
         "players_with_rates": n,
@@ -270,53 +267,121 @@ def coverage(players):
     }
 
 
-def main():
-    players = {}
-    missing = 0
-    for fn in sorted(os.listdir(PLAYERS_DIR)):
-        if not fn.endswith(".json"):
-            continue
-        pid = fn[:-5]
-        p = load(os.path.join(PLAYERS_DIR, fn))
-        if not (p.get("log") or p.get("logPrev") or p.get("h2h")):
-            missing += 1
-            continue
-        players[str(p.get("id") or pid)] = rates_for_player(p)
+def load_existing(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return None
 
-    cov = coverage(players)
-    cov["player_files_without_logs"] = missing
-    hit = {
-        "updated": datetime.now(ET).strftime("%Y-%m-%dT%H:%M%z"),
-        "updatedET": datetime.now(ET).strftime("%b %-d, %-I:%M %p ET").replace("AM", "AM").replace("PM", "PM"),
-        "lines": {k: v[0] for k, v in MARKETS.items()},
-        "note": "Hits / games against the Lab prop line, from existing NHL Lab game logs. L5 and L10 are this season only. A missing window is shown as a dash.",
-        "coverage": cov,
-        "players": players,
-    }
-    hit_path = os.path.join(DATA, "prop_hit_rates.json")
-    with open(hit_path, "w") as f:
-        json.dump(hit, f, separators=(",", ":"))
-    print("wrote", hit_path, "players", len(players), "bytes", os.path.getsize(hit_path))
-    print("coverage", json.dumps(cov, indent=2))
 
-    props = fetch_props_nhl()
-    book = build_book_prices(props)
-    # Count how many slate rows get a price
-    slate = load(os.path.join(DATA, "slate.json"))
-    matched = Counter()
-    for r in slate["rows"]:
-        keyn = nmk(r["name"])
-        for mk in MARKETS:
-            k = f"{keyn}|{mk}|{r['date']}"
-            if k in book["rows"]:
-                matched[mk] += 1
-    book["slate_matches"] = dict(matched)
-    book["slate_rows"] = len(slate["rows"])
-    book_path = os.path.join(DATA, "slate_book.json")
-    with open(book_path, "w") as f:
-        json.dump(book, f, separators=(",", ":"))
-    print("wrote", book_path, "price rows", len(book["rows"]), "slate matches", dict(matched), "bytes", os.path.getsize(book_path))
+def write_json_atomic(path, obj):
+    directory = os.path.dirname(path) or "."
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=os.path.basename(path) + ".", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(obj, f, separators=(",", ":"))
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def is_good_hit(obj):
+    return isinstance(obj, dict) and isinstance(obj.get("players"), dict) and len(obj["players"]) > 0
+
+
+def is_good_book(obj):
+    return isinstance(obj, dict) and isinstance(obj.get("rows"), dict) and len(obj["rows"]) > 0
+
+
+def keep_or_write(path, new_obj, is_good, label):
+    """Write new_obj only if it looks usable; otherwise keep the last good file."""
+    old = load_existing(path)
+    if is_good(new_obj):
+        write_json_atomic(path, new_obj)
+        return True
+    if is_good(old):
+        print(f"{label}: rebuild produced no usable data; kept last good file")
+        return False
+    print(f"{label}: rebuild produced no usable data and no last good file to keep")
+    return False
+
+
+def main(data_dir=None):
+    data_dir = os.path.abspath(data_dir or os.path.join(ROOT, "data"))
+    players_dir = os.path.join(data_dir, "players")
+    status = 0
+
+    try:
+        if not os.path.isdir(players_dir):
+            raise FileNotFoundError(f"missing player logs at {players_dir}")
+        players = {}
+        missing = 0
+        for fn in sorted(os.listdir(players_dir)):
+            if not fn.endswith(".json"):
+                continue
+            pid = fn[:-5]
+            p = load(os.path.join(players_dir, fn))
+            if not (p.get("log") or p.get("logPrev") or p.get("h2h")):
+                missing += 1
+                continue
+            players[str(p.get("id") or pid)] = rates_for_player(p)
+
+        cov = coverage(players, data_dir)
+        cov["player_files_without_logs"] = missing
+        hit = {
+            "updated": datetime.now(ET).strftime("%Y-%m-%dT%H:%M%z"),
+            "updatedET": datetime.now(ET).strftime("%b %-d, %-I:%M %p ET"),
+            "lines": {k: v[0] for k, v in MARKETS.items()},
+            "note": "Hits / games against the Lab prop line, from existing NHL Lab game logs. L5 and L10 are this season only. A missing window is shown as a dash.",
+            "coverage": cov,
+            "players": players,
+        }
+        hit_path = os.path.join(data_dir, "prop_hit_rates.json")
+        if keep_or_write(hit_path, hit, is_good_hit, "hit rates"):
+            print("wrote", hit_path, "players", len(players), "bytes", os.path.getsize(hit_path))
+            print("coverage", json.dumps(cov, indent=2))
+        else:
+            status = 1
+    except Exception as e:
+        print("hit rates rebuild failed; kept last good file:", e)
+        status = 1
+
+    try:
+        props = fetch_props_nhl()
+        book_path = os.path.join(data_dir, "slate_book.json")
+        if props is None:
+            print("book prices: fetch failed; kept last good file")
+            status = 1
+        else:
+            book = build_book_prices(props)
+            slate = load(os.path.join(data_dir, "slate.json"))
+            matched = Counter()
+            for r in slate["rows"]:
+                keyn = nmk(r["name"])
+                for mk in MARKETS:
+                    k = f"{keyn}|{mk}|{r['date']}"
+                    if k in book["rows"]:
+                        matched[mk] += 1
+            book["slate_matches"] = dict(matched)
+            book["slate_rows"] = len(slate["rows"])
+            if keep_or_write(book_path, book, is_good_book, "book prices"):
+                print("wrote", book_path, "price rows", len(book["rows"]), "slate matches", dict(matched), "bytes", os.path.getsize(book_path))
+            else:
+                status = 1
+    except Exception as e:
+        print("book prices rebuild failed; kept last good file:", e)
+        status = 1
+
+    return status
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
