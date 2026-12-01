@@ -298,27 +298,48 @@
 "name": "Daniil Tarasov",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-01T10:34-05:00"
+"ts": "2026-12-01T11:01-05:00"
 },
 "2026020437|NJD": {
 "id": 8476945,
 "name": "Connor Hellebuyck",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-01T10:34-05:00"
+"ts": "2026-12-01T11:01-05:00"
+},
+"2026020438|NYI": {
+"id": 8478009,
+"name": "Ilya Sorokin",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-01T11:01-05:00"
+},
+"2026020439|WSH": {
+"id": 8480313,
+"name": "Logan Thompson",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-01T11:01-05:00"
+},
+"2026020440|BOS": {
+"id": 8480280,
+"name": "Jeremy Swayman",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-01T11:01-05:00"
 },
 "2026020441|BUF": {
 "id": 8481551,
 "name": "Colten Ellis",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-01T10:34-05:00"
+"ts": "2026-12-01T11:01-05:00"
 },
 "2026020441|EDM": {
 "id": 8482221,
 "name": "Devon Levi",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-01T10:34-05:00"
+"ts": "2026-12-01T11:01-05:00"
 }
 }
