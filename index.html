@@ -73,6 +73,13 @@ main{margin-left:204px;max-width:1520px;padding:18px 24px 60px}
 .cand-grid .cand{background:rgba(26,35,64,.55);border:1px solid var(--b);border-radius:10px;padding:11px 13px;transition:border-color .15s,background .15s}
 .cand-grid .cand:hover{border-color:#3b4d7a;background:rgba(26,35,64,.88)}
 @media(max-width:1040px){.cand-grid{grid-template-columns:minmax(0,1fr)}}
+.hr-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hr-pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;background:#ffffff10;border:1px solid var(--b);color:var(--m);white-space:nowrap}
+.hr-pill b{color:var(--t);font-weight:800}
+.hr-pill.hi{background:#0c2b20;border-color:#1d6b4c;color:var(--g)}
+.hr-pill.lo{background:#3a0f18;border-color:#7a1f30;color:var(--r)}
+.results-card{margin-top:18px}
+.filters a.pill{cursor:pointer}
 .mp-pill.exp{background:#2d121e;border-color:#882642;color:#fda4af}
 .nhl-pl-link{color:var(--a);font-weight:700;cursor:pointer;text-decoration:none;transition:color .12s}
 .nhl-pl-link:hover{color:#7dd3fc;text-decoration:underline}
@@ -178,7 +185,7 @@ const R=rows.filter(r=>(pos==='all'||(pos==='D'?r.pos==='D':r.pos!=='D'))&&(gflt
 const gq=s.goalies.filter(g=>g.date===day);
 const gStrip=gs.length?`<div class="game-strip" role="group" aria-label="Filter by game"><a class="${gflt==='all'?'on':''}" onclick="ls.set('slgid','all');route()">All Games (${gs.length})</a>${gs.map(g=>{const L=liveG(g),sc=L.hs!=null||L.as_!=null;return `<a class="${String(gflt)===String(g.id)?'on':''}" onclick="ls.set('slgid','${g.id}');route()">${logo(g.away)}${g.away} @ ${logo(g.home)}${g.home} <span style="opacity:.75;font-weight:600">${sc?(L.as_??0)+'-'+(L.hs??0):g.time}</span></a>`}).join('')}</div>`:'';
 let h=`<h2>Daily Slate</h2><div class="filters">${days.map(d=>`<a class="pill" style="${d===day?'background:var(--a);color:#000':''}" onclick="ls.set('day','${d}');ls.set('slgid','all');route()">${rel(d)}</a>`).join('')}
-<select onchange="ls.set('slpos',this.value);route()">${[['all','All skaters'],['F','Forwards'],['D','Defense']].map(([v,l])=>`<option value="${v}"${v===pos?' selected':''}>${l}</option>`).join('')}</select>${gflt!=='all'?`<a class="pill" onclick="ls.set('slgid','all');route()">✕ Clear game filter</a>`:''}</div>${gStrip}
+${[['all','All skaters'],['F','Forwards'],['D','Defense']].map(([v,l])=>`<a class="pill" style="${v===pos?'background:var(--a);color:#000':''}" onclick="ls.set('slpos','${v}');route()">${l}</a>`).join('')}${gflt!=='all'?`<a class="pill" onclick="ls.set('slgid','all');route()">✕ Clear game filter</a>`:''}</div>${gStrip}
 <div class="grid">${nhlFormCardHTML(day)}<div class="card" style="grid-column:1/-1"><h3>Games (${gs.length})</h3><div class="grid">${gs.map(g=>{const ga=gq.find(x=>x.gid===g.id&&x.team===g.away),gh=gq.find(x=>x.gid===g.id&&x.team===g.home);
 const gl=x=>x?`${x.gid_?pl(x.gid_,x.goalie):plByName(x.goalie,x.team)} <span class="m">${f(x.sv,3)}</span>${x.weak_goalie?' <span class="pill bk">WEAK CREASE</span>':''}`:'–';
 const L=liveG(g);const Ga=gStatus(ga||{gid:g.id,team:g.away}),Gh=gStatus(gh||{gid:g.id,team:g.home});
@@ -200,39 +207,61 @@ function res(r,k){const x=(LIVE.stats||{})[r.pid];if(!x||x[3]!==r.gid)return'';c
 const per=+L.period||0,clk=fin?'Final':(per?(per>3?'OT':'P'+per)+' '+(L.clock||''):'Live'),gt=(x[4]||[]).join(' · '),pr=fin?100:Math.min(100,Math.round(100*(per-1+0.5)/3));
 const st=`${g}G ${a}A · ${sg} SOG${gt?' · G '+gt:''} · ${clk}`;const c=hit?'var(--g,#4ade80)':fin?'var(--r,#f87171)':'#facc15';
 return `<div class="small" style="font-weight:700;color:${c}">${hit?'✓':fin?'✗':'●'} ${st}</div>${!fin&&!hit?`<div style="height:3px;background:#ffffff1a;border-radius:2px;margin-top:2px"><div style="height:3px;width:${pr}%;background:${c};border-radius:2px"></div></div>`:''}`}
-function slTabs(R,day){const t=ls.get('sltab','pts'),n=+ls.get('sln',25),smode=ls.get('slsort','prob');const T=[['goals','Goals'],['pts','Points'],['shots','Shots'],['streaks','Streaks'],['hit','Hit rates']];
+function slTabs(R,day){const t=ls.get('sltab','pts'),n=+ls.get('sln',25),smode=ls.get('slsort','prob');const T=[['goals','Goals'],['pts','Points'],['shots','Shots'],['streaks','Streaks'],['hit','Results']];
 const SORTS=[['prob','🔥 Highest Probability ↓'],['edge','📈 Edge % ↓'],['xg','🎯 xG / xSOG ↓']];
 let h=`<div class="filters" style="justify-content:space-between;align-items:center"><div>${T.map(([v,l])=>`<a class="pill" style="${v===t?'background:var(--a);color:#000':''}" onclick="ls.set('sltab','${v}');ls.set('sln',25);route()">${l}</a>`).join('')}</div>${(t==='goals'||t==='pts'||t==='shots')?`<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span class="small m" style="margin-right:2px">Sort:</span>${SORTS.map(([sv,sl])=>`<a class="pill" style="${sv===smode?'background:var(--g);color:#04210f':''}" onclick="ls.set('slsort','${sv}');route()">${sl}</a>`).join('')}</div>`:''}</div>`;
 const more=L=>L.length>n?`<div style="text-align:center;margin-top:8px"><a class="pill" onclick="ls.set('sln',${n+25});route()">Show more (${L.length-n} left)</a></div>`:'';
 if(t==='goals'||t==='pts'||t==='shots'){const k={goals:'pG',pts:'pP',shots:'p3S'}[t],lab={goals:'to score',pts:'for a point',shots:'3+ shots'}[t];
- const ed=r=>{const m=mkt(r,k);return m&&m.fair!=null?mine(r,k)-m.fair:null};
- const cmp=(a,b)=>smode==='edge'?((ed(b)??-9)-(ed(a)??-9)||(mine(b,k)||0)-(mine(a,k)||0)):smode==='xg'?((k==='p3S'?(b.xs||0)-(a.xs||0):(b.flurry_xg||0)-(a.flurry_xg||0))||(mine(b,k)||0)-(mine(a,k)||0)):((mine(b,k)||0)-(mine(a,k)||0)||(b.flurry_xg||b.xs||0)-(a.flurry_xg||a.xs||0));
+ const cmp=(a,b)=>smode==='edge'?(cmpDesc(edgeOf(a,k),edgeOf(b,k))||cmpDesc(mine(a,k),mine(b,k))):smode==='xg'?(cmpDesc(xgOf(a,k),xgOf(b,k))||cmpDesc(mine(a,k),mine(b,k))):(cmpDesc(mine(a,k),mine(b,k))||cmpDesc(xgOf(a,k),xgOf(b,k)));
  const L=[...R].sort(cmp);
  const E=[];if(t!=='shots'&&MKT.lock){const seen=new Set();MKT.lock.entries.filter(e=>e.k===k).sort((a,b)=>b.edge-a.edge).forEach(e=>{const r=R.find(x=>nmk(x.name)===e.key&&etD(e.start)===x.date);if(r&&!seen.has(r.pid)){seen.add(r.pid);E.push(r)}})}
  if(E.length)h+=`<h3>Edge highlights <span class="small m" style="font-weight:500">· validated, largest edge ↓ · locked for the day</span></h3><div class="cand-grid">${E.map(r=>cand(r,k,lab)).join('')}</div>`;
- const hasLine=r=>(k==='pG'||k==='pP')?!!(mkt(r,k)||(k==='pG'?r.bG:r.bP)):!!(window.slipHas&&slipHas(r,k)),LP=L.filter(hasLine),LN=L.filter(r=>!hasLine(r)),ex=r=>k==='p3S'?`xSOG ${f(r.xs,1)}`:'';
+ const hasLine=r=>!!(bookOf(r,k)||(k==='pG'?r.bG:k==='pP'?r.bP:window.slipHas&&slipHas(r,k))),LP=L.filter(hasLine),LN=L.filter(r=>!hasLine(r));
+ const ex=r=>{const bits=[];if(r.flurry_xg!=null)bits.push('xG '+f(r.flurry_xg,2));if(r.xs!=null)bits.push('xSOG '+f(r.xs,1));const e=edgeOf(r,k);if(e!=null)bits.push((e>=0?'+':'')+ (Math.round(e*1000)/10).toFixed(1)+' pts edge');return bits.join(' · ')};
+ const sortLbl=smode==='edge'?(k==='p3S'?'largest edge ↓':'largest edge ↓'):smode==='xg'?(k==='p3S'?'highest xSOG ↓':'highest xG ↓'):'highest probability ↓';
+ const nEdge=L.filter(r=>edgeOf(r,k)!=null).length;
  const when=day===new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'})?'tonight':fmtD(day);
+ const sortNote=smode==='edge'&&!nEdge?'no book edge on this slate yet · falling back to probability':'('+((smode==='edge'?nEdge:L.length))+' skaters · '+sortLbl+')';
  if(LP.length){
-  h+=`<h3>Most likely ${when} · priced <span class="small m" style="font-weight:500">(${LP.length} skaters · highest probability ↓)</span></h3><div class="cand-grid">${LP.slice(0,n).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
-  const nn=Math.max(10,n-LP.length);if(nn&&LN.length)h+=`<h3 style="color:var(--m,#8b97b0)">Projections · no line yet <span class="small m" style="font-weight:500">(highest probability ↓)</span></h3><div class="cand-grid np">${LN.slice(0,nn).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+  h+=`<h3>Most likely ${when} · priced <span class="small m" style="font-weight:500">(${LP.length} priced · ${sortLbl})</span></h3><div class="cand-grid">${LP.slice(0,n).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+  const nn=Math.max(10,n-LP.length);if(nn&&LN.length)h+=`<h3 style="color:var(--m,#8b97b0)">Projections · no line yet <span class="small m" style="font-weight:500">(${sortLbl})</span></h3><div class="cand-grid np">${LN.slice(0,nn).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
  }else{
-  h+=`<h3>Most likely ${when} <span class="small m" style="font-weight:500">(${L.length} skaters · highest probability ↓)</span></h3><div class="cand-grid">${L.slice(0,n).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+  h+=`<h3>Most likely ${when} <span class="small m" style="font-weight:500">${sortNote.startsWith('(')?sortNote:'('+sortNote+')'}</span></h3><div class="cand-grid">${L.slice(0,n).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
  }
+ if(smode==='edge'&&!nEdge)h+=`<p class="small m">Edge % needs a book price on this prop line. None are available for this slate yet, so the order matches probability.</p>`;
  h+=more(L)}
 else if(t==='streaks'){const ids=new Set(R.map(r=>r.pid)),H=(D.hot?.rows||D.hot||[]).filter(x=>ids.has(x.pid)&&x.ptStreak>=2).sort((a,b)=>b.ptStreak-a.ptStreak);
- h+=H.slice(0,n).map(x=>{const r=R.find(y=>y.pid===x.pid);return `<div>${starBtn(x.pid)}${pl(x.pid,x.name)} <span class="m small">${x.team} · ${r.home?'vs':'@'} ${r.opp} · ${pc(r.pP)} for a point</span> <b class="g" style="float:right">${x.ptStreak}-gm pt streak${x.gStreak>=2?' · '+x.gStreak+'G':''}</b>${res(r,'pP')}</div>`}).join('')||'<span class="m small">No active streaks on this slate.</span>';h+=more(H)}
-else{const S=LIVE.stats||{},done=R.filter(r=>S[r.pid]&&S[r.pid][3]===r.gid&&['OFF','FINAL'].includes((LIVE.games[r.gid]||D.games.find(g=>g.id===r.gid)||{}).state));
- const row=(k,lab,hit)=>[10,25].map(N=>{const L=[...done].sort((a,b)=>b[k]-a[k]).slice(0,N);if(!L.length)return'';const w=L.filter(r=>hit(S[r.pid])).length,ex=L.reduce((s,r)=>s+r[k],0);return `<tr><td class="l">${lab} · top ${N}</td><td><b>${w}/${L.length}</b></td><td>${Math.round(100*w/L.length)}%</td><td class="m">${Math.round(100*ex/L.length)}%</td></tr>`}).join('');
- h+=done.length?`<table><thead><tr><th class="l">List</th><th>Hit</th><th>Rate</th><th>Our avg %</th></tr></thead><tbody>${row('pG','Goals',x=>x[0]>0)}${row('pP','Points',x=>x[0]+x[1]>0)}${row('p3S','3+ shots',x=>x[2]>=3)}</tbody></table><p class="small m">${done.length} players with finished games.</p>`:'<span class="m small">Hit rates appear once games on this day are final.</span>'}
+ h+=H.slice(0,n).map(x=>{const r=R.find(y=>y.pid===x.pid);return `<div>${starBtn(x.pid)}${pl(x.pid,x.name)} <span class="m small">${x.team} · ${r.home?'vs':'@'} ${r.opp} · ${pc(r.pP)} for a point</span> <b class="g" style="float:right">${x.ptStreak}-gm pt streak${x.gStreak>=2?' · '+x.gStreak+'G':''}</b>${hrPills(r,'pP')}${res(r,'pP')}</div>`}).join('')||'<span class="m small">No active streaks on this slate.</span>';h+=more(H)}
+else h+=resultsBlock(R);
+if(t!=='hit')h+=resultsBlock(R,true);
 return h}
+function resultsBlock(R,footer){const S=LIVE.stats||{},done=R.filter(r=>S[r.pid]&&S[r.pid][3]===r.gid&&['OFF','FINAL'].includes((LIVE.games[r.gid]||D.games.find(g=>g.id===r.gid)||{}).state));
+ const row=(k,lab,hit)=>[10,25].map(N=>{const L=[...done].sort((a,b)=>b[k]-a[k]).slice(0,N);if(!L.length)return'';const w=L.filter(r=>hit(S[r.pid])).length,ex=L.reduce((s,r)=>s+r[k],0);return `<tr><td class="l">${lab} · top ${N}</td><td><b>${w}/${L.length}</b></td><td>${Math.round(100*w/L.length)}%</td><td class="m">${Math.round(100*ex/L.length)}%</td></tr>`}).join('');
+ const body=done.length?`<table><thead><tr><th class="l">List</th><th>Hit</th><th>Rate</th><th>Our avg %</th></tr></thead><tbody>${row('pG','Goals',x=>x[0]>0)}${row('pP','Points',x=>x[0]+x[1]>0)}${row('p3S','3+ shots',x=>x[2]>=3)}</tbody></table><p class="small m">${done.length} players with finished games on this day.</p>`:`<p class="small m" style="margin:0">Results appear once games on this day are final.</p>`;
+ return `<div class="card results-card" id="nhl-results"><h3 style="margin:0 0 8px">Results &amp; accuracy</h3>${body}</div>`}
 const MKT={rows:{},pd:{},lock:null,t:null};const slateDay=()=>new Date(Date.now()-4*3600e3).toLocaleDateString('en-CA',{timeZone:'America/New_York'});async function loadMkt(){await fetch('https://betlab.sportslabshq.com/data/nhl_edge_highlights_'+slateDay()+'.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(x=>{if(x&&x.entries)MKT.lock=x}).catch(()=>{});fetch('data/nhl_puckdrop_prices.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(x=>{if(x&&x.rows)MKT.pd=x.rows}).catch(()=>{});try{const [d,fc]=await Promise.all([fetch('https://betlab.sportslabshq.com/data/prop_prices.json?t='+Date.now()).then(r=>r.json()).catch(()=>({})),fetch('https://betlab.sportslabshq.com/data/nhl_form_card.json?t='+Date.now()).then(r=>r.ok?r.json():fetch('data/nhl_form_card.json?t='+Date.now()).then(r2=>r2.json())).catch(()=>fetch('data/nhl_form_card.json?t='+Date.now()).then(r2=>r2.json()).catch(()=>null))]);MKT.rows=d.rows||{};MKT.t=d.as_of;if(fc&&fc.legs)D.formCard=fc}catch(e){}}
 const nmk=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(' jr','').replace(' sr','').replace(/[^a-z]/g,'');
 const etD=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),etT=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET';
 function lockOf(r,k){const L=MKT.lock;if(!L)return null;const e=L.entries.find(e=>e.k===k&&e.key===nmk(r.name)&&etD(e.start)===r.date);return e?{e,s:(L.status||{})[e.id]||{}}:null}
-function mkt(r,k){const lo=lockOf(r,k);if(lo){const e=lo.e,started=new Date(e.start)<=new Date();return{fair:e.fair,best:e.price,book:e.book,t:e.posted_at,pd:started,lk:true,mine:e.mine,scr:!!lo.s.scratched,gf:lo.s.goalie_flag||null}}const kk=k==='pG'?`nhl|Anytime Goal|${nmk(r.name)}|`:`nhl|Points|${nmk(r.name)}|0.5`;let q=MKT.rows[kk],pd=false;if((!q||!q.start||etD(q.start)!==r.date)&&MKT.pd[kk]){q=MKT.pd[kk];pd=true}if(!q||!q.start||etD(q.start)!==r.date)return null;/* same player, market and game day only */
+function mktKeys(r,k){const nm=nmk(r.name),day=r.date;if(k==='pG')return[`nhl|Anytime Goal|${nm}|`,`nhl|Anytime Goal|${nm}||${day}`];if(k==='pP')return[`nhl|Points|${nm}|0.5`,`nhl|Points|${nm}|0.5|${day}`];if(k==='p3S')return[`nhl|Shots on Goal|${nm}|2.5`,`nhl|Shots on Goal|${nm}|2.5|${day}`];return[]}
+function mkt(r,k){const lo=lockOf(r,k);if(lo){const e=lo.e,started=new Date(e.start)<=new Date();return{fair:e.fair,best:e.price,book:e.book,t:e.posted_at,pd:started,lk:true,mine:e.mine,scr:!!lo.s.scratched,gf:lo.s.goalie_flag||null}}
+ let q=null,pd=false;for(const kk of mktKeys(r,k)){const live=MKT.rows[kk],drop=MKT.pd[kk];const liveOk=live&&(!live.start||etD(live.start)===r.date);const dropOk=drop&&(!drop.start||etD(drop.start)===r.date);if(liveOk){q=live;pd=false;break}if(dropOk){q=drop;pd=true;break}}
+ if(!q)return null;/* same player, market and game day only */
  const ok=q.nv!=null&&(q.nv_src?q.nv_src!=='none':(q.nv_books||0)>=2);const og=((D.slate&&D.slate.goalies)||[]).find(g=>g.gid===r.gid&&g.team===r.opp&&g.swappedFrom&&g.backup&&g.weak_goalie);return{fair:ok?q.nv:null,best:q.best,book:q.book,t:q.t,pd,gf:q.goalie_flag||(og?`Faces backup ${og.goalie} (weak recent form), confirmed after our earlier goalie projection`:null)}}
 function mine(r,k){return k==='pG'?(r.pGm??r.pG):r[k]}
-function bk(r,k){if(k!=='pG'&&k!=='pP')return'';const m=mkt(r,k),o=m&&m.lk?m.mine:mine(r,k),e=m&&m.fair!=null?Math.round((o-m.fair)*1000)/10:null,am=x=>x==null?'—':(x>0?'+':'')+x;
+function amImp(o){if(o==null||!isFinite(+o)||+o===0)return null;o=+o;return o<0?(-o)/(-o+100):100/(o+100)}
+function cmpDesc(av,bv){const na=av==null||av===""||!isFinite(+av),nb=bv==null||bv===""||!isFinite(+bv);if(na&&nb)return 0;if(na)return 1;if(nb)return -1;return(+bv)-(+av)}
+function xgOf(r,k){const v=k==='p3S'?r.xs:r.flurry_xg;return v==null||v===""||!isFinite(+v)?null:+v}
+function bookOf(r,k){const m=mkt(r,k);if(m&&m.fair!=null&&isFinite(+m.fair))return m;const b=k==='pG'?r.bG:k==='pP'?r.bP:k==='p3S'?r.bS:null;if(b){const fair=b.nv??b.implied??amImp(b.price);if(fair!=null&&isFinite(+fair))return{fair:+fair,best:b.price,book:b.book,t:b.t||null,pd:!!b.pd,lk:false,gf:m&&m.gf}}
+ const q=((D.bookPrices||{}).rows||{})[nmk(r.name)+'|'+k+'|'+r.date];if(q){const fair=q.nv??q.implied??amImp(q.price);if(fair!=null&&isFinite(+fair))return Object.assign({},m||{},{fair:+fair,best:q.price??(m&&m.best),book:q.book||(m&&m.book),t:q.t||(m&&m.t),pd:false,lk:false})}
+ return m||null}
+function edgeOf(r,k){const m=bookOf(r,k),o=mine(r,k);if(!m||m.fair==null||o==null||!isFinite(+m.fair)||!isFinite(+o))return null;return+o-+m.fair}
+function hrPills(r,k){const H=(D.hitRates||{})[r.pid]||(D.hitRates||{})[String(r.pid)];if(!H)return '';const M=H[k]||{};
+ const tip={pG:'1+ goals',pP:'1+ points',p3S:'3+ shots'}[k]||'this prop line';
+ const fmt=(lab,v,title)=>{if(!v||!v[1])return `<span class="hr-pill" title="${esc(title)}">${lab} —</span>`;const [hits,gp]=v,pct=Math.round(100*hits/gp),cls=pct>=60?'hi':pct<=35?'lo':'';return `<span class="hr-pill ${cls}" title="${esc(title)}">${lab} <b>${hits}/${gp}</b> · ${pct}%</span>`};
+ const h2=(M.h2h||{})[r.opp];
+ return `<div class="hr-row" aria-label="Hit rates vs ${tip}">${fmt('L5',M.l5,'Last 5 games this season vs '+tip)}${fmt('L10',M.l10,'Last 10 games this season vs '+tip)}${fmt('This season',M.season,'This season vs '+tip)}${fmt('Last season',M.last,'Last season vs '+tip)}${fmt('H2H vs '+(r.opp||'opp'),h2,'Career logged games vs '+r.opp+' for '+tip)}</div>`}
+function bk(r,k){const m=bookOf(r,k),o=m&&m.lk?m.mine:mine(r,k),e=m&&m.fair!=null?Math.round((o-m.fair)*1000)/10:null,am=x=>x==null?'—':(x>0?'+':'')+x;
  return `<div class="ovb"><div><span>Sports Labs model chance</span><b>${pc(o)}</b></div><div><span>Book fair chance</span><b>${m&&m.fair!=null?pc(m.fair):'—'}</b></div><div><span>Best price</span><b>${m&&m.best!=null?am(m.best)+' <small>'+esc(m.book||'')+'</small>':'—'}</b></div><div><span>Edge</span><b class="${e==null?'':e>=0?'g':'r'}">${e==null?'—':(e>0?'+':'')+e.toFixed(1)+' pts'}</b></div>${m&&m.scr?`<em class="r"><b>Scratched</b></em>`:''}${m&&m.t?`<em>${m.pd?'Price at puck drop, ':''}${m.lk?'Locked when posted ':'Market as of '}${etT(m.t)}</em>`:''}${m&&m.gf?`<em class="r">⚠ ${esc(m.gf)}</em>`:''}</div>`}
 function mpBadges(r){
   const out=[];
@@ -273,7 +302,7 @@ function mpBadges(r){
 }
 function cand(r,k,lab,extra=''){return `<div class="cand"><img loading="lazy" src="https://assets.nhle.com/mugs/nhl/latest/${r.pid}.png" onerror="this.style.visibility='hidden'" alt="">
 <div style="min-width:0;flex:1"><b>${pl(r.pid,r.name)}</b> <span class="m small">${r.team} ${r.pos} · ${r.home?'vs':'@'} ${r.opp}</span>${(r.h2hNotes||[]).map(n=>`<span class="pill ${KL[n.kind][1]}">${KL[n.kind][0]}</span>`).join('')}${r.weak_goalie?`<span class="pill bk" title="Opposing goalie struggling (${f(r.g_sv??r.gsv,3)} L10 SV%)">vs weak crease</span>`:''}${mpBadges(r)}
-${(r.locked||(LIVE.stats||{})[r.pid]?.[3]===r.gid)?"":r.chips?`<div class="chips">${r.chips.map(c=>`<span>${esc(c)}</span>`).join('')}${extra?`<span>${extra}</span>`:''}</div>`:`<ul class="why">${(r.why||[]).slice(0,3).map(w=>`<li>${esc(sanitizeWhy(w))}</li>`).join('')}${extra?`<li>${extra}</li>`:''}</ul>`}${bk(r,k)}</div><div class="pct">${pc(k==='pG'?mine(r,k):r[k])}<div class="small m">${(k==='pG'||k==='pP')?'model · ':''}${lab}</div>${res(r,k)}<div style="display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:5px">${window.slipBtn&&slipBtn(r,k)?slipBtn(r,k):`<a class="sl-bl-btn" href="https://betlab.sportslabshq.com/?sport=nhl&amp;addleg=${encodeURIComponent(r.name+"|"+(k==="pG"?"Goals":k==="p3S"?"Shots on Goal":"Points"))}" target="_blank" rel="noopener">➕ Bet Lab</a>`}<button type="button" class="sl-tail-btn" data-nhl-tail="${r.pid}|${k}">📸 Card</button></div>${FM()?(()=>{const wk=FX().weeks.find(w=>w.start<=r.date&&r.date<=w.end),q=wk&&FX().sk[r.pid]?.w[wk.key];return q?`<div class="small y">~${f(fsk(q.c)/q.n,1)} FP/gm</div>`:''})():''}</div></div>`}
+${(r.locked||(LIVE.stats||{})[r.pid]?.[3]===r.gid)?"":r.chips?`<div class="chips">${r.chips.map(c=>`<span>${esc(c)}</span>`).join('')}${extra?`<span>${extra}</span>`:''}</div>`:`<ul class="why">${(r.why||[]).slice(0,3).map(w=>`<li>${esc(sanitizeWhy(w))}</li>`).join('')}${extra?`<li>${extra}</li>`:''}</ul>`}${hrPills(r,k)}${bk(r,k)}</div><div class="pct">${pc(k==='pG'?mine(r,k):r[k])}<div class="small m">${(k==='pG'||k==='pP')?'model · ':''}${lab}</div>${res(r,k)}<div style="display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:5px">${window.slipBtn&&slipBtn(r,k)?slipBtn(r,k):`<a class="sl-bl-btn" href="https://betlab.sportslabshq.com/?sport=nhl&amp;addleg=${encodeURIComponent(r.name+"|"+(k==="pG"?"Goals":k==="p3S"?"Shots on Goal":"Points"))}" target="_blank" rel="noopener">➕ Bet Lab</a>`}<button type="button" class="sl-tail-btn" data-nhl-tail="${r.pid}|${k}">📸 Card</button></div>${FM()?(()=>{const wk=FX().weeks.find(w=>w.start<=r.date&&r.date<=w.end),q=wk&&FX().sk[r.pid]?.w[wk.key];return q?`<div class="small y">~${f(fsk(q.c)/q.n,1)} FP/gm</div>`:''})():''}</div></div>`}
 function notable(R){
  const L=[...R].filter(r=>r.h2hNotes&&r.h2hNotes.length).sort((a,b)=>(mine(b,'pP')||0)-(mine(a,'pP')||0));
  const B=[...R].filter(r=>(r.weak_goalie||(r.exploit_tags&&r.exploit_tags.length))&&(mine(r,'pG')||0)>=.27).sort((a,b)=>(mine(b,'pG')||0)-(mine(a,'pG')||0));
@@ -677,7 +706,7 @@ const el=$('#app');try{const html=(v==='goaliemap'||v==='shotmap')?await shotlab
 if(v!==route._v)scrollTo(0,0);route._v=v}
 (async()=>{
 try{D.meta=await J('data/meta.json');$('#badge').textContent='Data updated '+D.meta.updatedET;
-const ks=['teams','games','players','slate','model','goalies','hot','grades','teamx','lines','news','fantasy'];const r=await Promise.all([...ks.map(k=>J(`data/${k}.json`)),J('data/h2h_flags.json')]);ks.forEach((k,i)=>D[k]=r[i]);D.h2h=r[ks.length];
+const ks=['teams','games','players','slate','model','goalies','hot','grades','teamx','lines','news','fantasy'];const r=await Promise.all([...ks.map(k=>J(`data/${k}.json`)),J('data/h2h_flags.json')]);ks.forEach((k,i)=>D[k]=r[i]);D.h2h=r[ks.length];try{const hr=await J('data/prop_hit_rates.json');D.hitRates=(hr&&hr.players)||{}}catch(e){D.hitRates={}}try{D.bookPrices=await J('data/slate_book.json')}catch(e){D.bookPrices={rows:{}}}
 buildNav();drawMode();addEventListener('hashchange',route);await loadMkt();route();setInterval(()=>loadMkt().then(()=>{const v=(location.hash.slice(1)||'slate').split('/')[0];if(v==='slate')route()}),300000);startLivePoll()}catch(e){console.error(e);$('#app').innerHTML='<div class="card r">Could not load data.</div>'}})();
 document.addEventListener('click',e=>{
  const plk=e.target.closest('a.nhl-pl-link[data-pid],a[href^="#player/"]');
