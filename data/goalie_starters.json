@@ -236,5 +236,19 @@
 "source": "Team reports",
 "status": "Confirmed",
 "ts": "2026-12-01T21:56-05:00"
+},
+"2026020445|MTL": {
+"id": 8484170,
+"name": "Jacob Fowler",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-02T12:01-05:00"
+},
+"2026020446|STL": {
+"id": 8480981,
+"name": "Joel Hofer",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-02T12:01-05:00"
 }
 }
