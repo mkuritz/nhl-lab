@@ -256,153 +256,160 @@
 "name": "Jacob Markstrom",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020448|TOR": {
 "id": 8475683,
 "name": "Sergei Bobrovsky",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020449|NJD": {
 "id": 8476945,
 "name": "Connor Hellebuyck",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020449|OTT": {
 "id": 8476999,
 "name": "Linus Ullmark",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020450|COL": {
 "id": 8475809,
 "name": "Scott Wedgewood",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020450|DET": {
 "id": 8480193,
 "name": "Daniil Tarasov",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020451|NYR": {
 "id": 8482193,
 "name": "Dylan Garand",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020451|SJS": {
 "id": 8477968,
 "name": "Alex Nedeljkovic",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020452|NYI": {
 "id": 8478009,
 "name": "Ilya Sorokin",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020452|PHI": {
 "id": 8479361,
 "name": "Joseph Woll",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020453|CAR": {
 "id": 8481611,
 "name": "Pyotr Kochetkov",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020453|CBJ": {
 "id": 8482982,
 "name": "Jet Greaves",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020454|CHI": {
 "id": 8481519,
 "name": "Spencer Knight",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020454|NSH": {
 "id": 8477424,
 "name": "Juuse Saros",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020455|BUF": {
 "id": 8480045,
 "name": "Ukko-Pekka Luukkonen",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020455|CGY": {
 "id": 8481692,
 "name": "Dustin Wolf",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020456|EDM": {
 "id": 8482221,
 "name": "Devon Levi",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020456|WSH": {
 "id": 8480313,
 "name": "Logan Thompson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020457|DAL": {
 "id": 8479193,
 "name": "Casey DeSmith",
 "source": "Team reports",
-"status": "Likely",
-"ts": "2026-12-03T15:01-05:00"
+"status": "Confirmed",
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020457|SEA": {
 "id": 8483668,
 "name": "Nikke Kokko",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020458|VGK": {
 "id": 8478499,
 "name": "Adin Hill",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
+},
+"2026020459|LAK": {
+"id": 8475311,
+"name": "Darcy Kuemper",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-03T16:01-05:00"
 },
 "2026020459|MIN": {
 "id": 8482661,
 "name": "Jesper Wallstedt",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T15:01-05:00"
+"ts": "2026-12-03T16:01-05:00"
 }
 }
