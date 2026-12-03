@@ -256,6 +256,34 @@
 "name": "Sergei Bobrovsky",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-03T10:01-05:00"
+"ts": "2026-12-03T11:01-05:00"
+},
+"2026020450|DET": {
+"id": 8480193,
+"name": "Daniil Tarasov",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-03T11:01-05:00"
+},
+"2026020451|NYR": {
+"id": 8482193,
+"name": "Dylan Garand",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-03T11:01-05:00"
+},
+"2026020452|PHI": {
+"id": 8479361,
+"name": "Joseph Woll",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-03T11:01-05:00"
+},
+"2026020453|CAR": {
+"id": 8481611,
+"name": "Pyotr Kochetkov",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-03T11:01-05:00"
 }
 }
