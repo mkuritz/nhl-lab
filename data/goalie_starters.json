@@ -340,34 +340,48 @@
 "name": "Semyon Varlamov",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-04T13:01-05:00"
+"ts": "2026-12-04T15:01-05:00"
 },
 "2026020461|CHI": {
 "id": 8482123,
 "name": "Drew Commesso",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-04T13:01-05:00"
+"ts": "2026-12-04T15:01-05:00"
 },
 "2026020461|STL": {
 "id": 8480981,
 "name": "Joel Hofer",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-04T13:01-05:00"
+"ts": "2026-12-04T15:01-05:00"
+},
+"2026020462|BUF": {
+"id": 8481551,
+"name": "Colten Ellis",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-04T15:01-05:00"
 },
 "2026020462|VAN": {
 "id": 8482447,
 "name": "Leevi Meril\u00e4inen",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-04T13:01-05:00"
+"ts": "2026-12-04T15:01-05:00"
+},
+"2026020463|ANA": {
+"id": 8480843,
+"name": "Lukas Dostal",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-04T15:01-05:00"
 },
 "2026020463|SEA": {
 "id": 8478916,
 "name": "Joey Daccord",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-04T13:01-05:00"
+"ts": "2026-12-04T15:01-05:00"
 }
 }
