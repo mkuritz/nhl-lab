@@ -270,27 +270,48 @@
 "name": "Jeremy Swayman",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T10:01-05:00"
+"ts": "2026-12-05T11:01-05:00"
 },
 "2026020464|DET": {
 "id": 8476434,
 "name": "John Gibson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T10:01-05:00"
+"ts": "2026-12-05T11:01-05:00"
+},
+"2026020465|FLA": {
+"id": 8481033,
+"name": "Akira Schmid",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-05T11:01-05:00"
 },
 "2026020465|MTL": {
 "id": 8484170,
 "name": "Jacob Fowler",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T10:01-05:00"
+"ts": "2026-12-05T11:01-05:00"
 },
 "2026020468|CGY": {
 "id": 8482445,
 "name": "Devin Cooley",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T10:01-05:00"
+"ts": "2026-12-05T11:01-05:00"
+},
+"2026020469|OTT": {
+"id": 8476999,
+"name": "Linus Ullmark",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-05T11:01-05:00"
+},
+"2026020471|CAR": {
+"id": 8483548,
+"name": "Brandon Bussi",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-05T11:01-05:00"
 }
 }
