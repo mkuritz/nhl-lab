@@ -340,69 +340,83 @@
 "name": "Linus Ullmark",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020470|COL": {
 "id": 8475809,
 "name": "Scott Wedgewood",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020470|NYR": {
 "id": 8476914,
 "name": "Joonas Korpisalo",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020471|CAR": {
 "id": 8483548,
 "name": "Brandon Bussi",
 "source": "Team reports",
-"status": "Likely",
-"ts": "2026-12-05T18:26-05:00"
+"status": "Confirmed",
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020471|TOR": {
 "id": 8476932,
 "name": "Anthony Stolarz",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
+},
+"2026020472|VGK": {
+"id": 8479394,
+"name": "Carter Hart",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-05T18:41-05:00"
+},
+"2026020472|WPG": {
+"id": 8482076,
+"name": "Nico Daws",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020473|MIN": {
 "id": 8479406,
 "name": "Filip Gustavsson",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020473|PHI": {
 "id": 8479361,
 "name": "Joseph Woll",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020474|LAK": {
 "id": 8476341,
 "name": "Anton Forsberg",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020474|UTA": {
 "id": 8478872,
 "name": "Karel Vejmelka",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 },
 "2026020475|DAL": {
 "id": 8479979,
 "name": "Jake Oettinger",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T18:26-05:00"
+"ts": "2026-12-05T18:41-05:00"
 }
 }
