@@ -270,76 +270,83 @@
 "name": "Jeremy Swayman",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020464|DET": {
 "id": 8476434,
 "name": "John Gibson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020465|FLA": {
 "id": 8481033,
 "name": "Akira Schmid",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020465|MTL": {
 "id": 8484170,
 "name": "Jacob Fowler",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020466|CBJ": {
 "id": 8475660,
 "name": "Cam Talbot",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
+},
+"2026020467|PIT": {
+"id": 8481668,
+"name": "Arturs Silovs",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020468|CGY": {
 "id": 8482445,
 "name": "Devin Cooley",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020469|OTT": {
 "id": 8476999,
 "name": "Linus Ullmark",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020471|CAR": {
 "id": 8483548,
 "name": "Brandon Bussi",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020471|TOR": {
 "id": 8476932,
 "name": "Anthony Stolarz",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020473|MIN": {
 "id": 8479406,
 "name": "Filip Gustavsson",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 },
 "2026020473|PHI": {
 "id": 8479361,
 "name": "Joseph Woll",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-05T12:36-05:00"
+"ts": "2026-12-05T13:06-05:00"
 }
 }
