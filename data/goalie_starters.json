@@ -390,5 +390,19 @@
 "source": "Team reports",
 "status": "Confirmed",
 "ts": "2026-12-05T21:56-05:00"
+},
+"2026020478|OTT": {
+"id": 8481035,
+"name": "Samuel Ersson",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-06T11:01-05:00"
+},
+"2026020479|CHI": {
+"id": 8481519,
+"name": "Spencer Knight",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-06T11:01-05:00"
 }
 }
