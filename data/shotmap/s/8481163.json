@@ -1,1 +1,1 @@
-{"id":8481163,"name":"Chase Wouters","team":"VAN","pos":"C","toi":{"cur":[4,11.0,0.0],"prev":[null,null,null]},"shots":[[51,13,"snap","5v5",0,0.055,1773,0]],"games":[1773]}
+{"id":8481163,"name":"Chase Wouters","team":"VAN","pos":"C","toi":{"cur":[4,11.0,0.0],"prev":[null,null,null]},"shots":[[51,13,"snap","5v5",0,0.055,1773,0]],"games":[1773],"tonight":{"goalie":{"id":8480313,"name":"Logan Thompson","status":"Projected","rest":1,"b2b":false},"opp":"WSH","match":null,"pG":0.086,"eG":null}}
