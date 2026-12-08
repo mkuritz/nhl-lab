@@ -307,11 +307,39 @@
 "status": "Confirmed",
 "ts": "2026-12-07T20:36-05:00"
 },
+"2026020486|MTL": {
+"id": 8484170,
+"name": "Jacob Fowler",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-08T11:01-05:00"
+},
+"2026020488|FLA": {
+"id": 8474593,
+"name": "Jacob Markstrom",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-08T11:01-05:00"
+},
+"2026020489|CHI": {
+"id": 8481519,
+"name": "Spencer Knight",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-08T11:01-05:00"
+},
 "2026020490|NYR": {
 "id": 8482193,
 "name": "Dylan Garand",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-08T10:01-05:00"
+"ts": "2026-12-08T11:01-05:00"
+},
+"2026020492|WPG": {
+"id": 8482076,
+"name": "Nico Daws",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-08T11:01-05:00"
 }
 }
