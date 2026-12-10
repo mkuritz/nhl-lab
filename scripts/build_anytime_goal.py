@@ -156,13 +156,20 @@ def build_row(ctx, r, gm, tdef, now_iso, src="model"):
     gl = ctx.goalie(gm["id"], opp)
     pl = ctx.players.get(pid) or {}
     p = r.get("pG")
-    return dict(pid=pid, name=r["name"], team=r["team"], opp=opp, home=bool(r.get("home")), pos=r.get("pos") or pl.get("pos"),
+    row = dict(pid=pid, name=r["name"], team=r["team"], opp=opp, home=bool(r.get("home")), pos=r.get("pos") or pl.get("pos"),
                 gid=gm["id"], pG=round(p, 3) if p is not None else None, grade=grade(p), line="Yes 0.5",
                 price=px.get("best"), book=px.get("book"), implied=implied(px.get("best")),
                 pp_unit=r.get("pp_unit"), ev_line=r.get("ev_line"), pp_toi=r.get("pp_toi"),
                 pk_rank=r.get("pk_rank"), xs=r.get("xs"), **f,
                 opp_ga=od.get("ga"), opp_ga_rk=od.get("ga_rk"), opp_xga=od.get("xga"), opp_xga_rk=od.get("xga_rk"),
                 goalie=gl, status_tag=status_tag(pl.get("inj")), at=now_iso, src=src)
+    try:  # reasoning_v2: display-only text built from this row's own pre-game fields; never blocks the build
+        import reasoning_v2 as _RV
+        rv = _RV.build(row, r)
+        if rv: row["reasoning_v2"] = rv
+    except Exception as e:
+        print("reasoning_v2 skipped:", e)
+    return row
 
 
 def run(data, out, now=None):
@@ -200,6 +207,10 @@ def run(data, out, now=None):
                     pl = ctx.players.get(o["pid"]) or {}
                     if pl and pl.get("team") and pl["team"] != o["team"]: continue
                     o = dict(o); o["status_tag"] = status_tag(pl.get("inj")) or "Not in lineup"; cur[o["pid"]] = o
+                    try:  # only the risk line depends on the tag
+                        import reasoning_v2 as _RV
+                        if o.get("reasoning_v2"): o["reasoning_v2"] = dict(o["reasoning_v2"], risk=_RV.build(o, None)["risk"])
+                    except Exception: pass
                 rows += cur.values()
                 meta = dict(open=True, at=now_iso)
             elif old.get(gid):
