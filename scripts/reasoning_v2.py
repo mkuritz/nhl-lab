@@ -130,7 +130,7 @@ def build(r, src=None):
     if g:
         bits = []
         if g.get("sv") is not None:
-            bits.append("%s save pct this season" % _sv(g["sv"]))
+            bits.append("%s save rate this season" % _sv(g["sv"]))
         if g.get("l10_sv") is not None:
             bits.append("%s over his last 10" % _sv(g["l10_sv"]))
         if g.get("gsax") is not None:
