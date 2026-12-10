@@ -237,11 +237,46 @@
 "status": "Confirmed",
 "ts": "2026-12-09T21:36-05:00"
 },
+"2026020499|BUF": {
+"id": 8481551,
+"name": "Colten Ellis",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-10T11:01-05:00"
+},
 "2026020500|MTL": {
 "id": 8484170,
 "name": "Jacob Fowler",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T10:01-05:00"
+"ts": "2026-12-10T11:01-05:00"
+},
+"2026020501|OTT": {
+"id": 8476999,
+"name": "Linus Ullmark",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-10T11:01-05:00"
+},
+"2026020503|FLA": {
+"id": 8474593,
+"name": "Jacob Markstrom",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-10T11:01-05:00"
+},
+"2026020504|NYI": {
+"id": 8478009,
+"name": "Ilya Sorokin",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-10T11:01-05:00"
+},
+"2026020506|WPG": {
+"id": 8482076,
+"name": "Nico Daws",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-10T11:01-05:00"
 }
 }
