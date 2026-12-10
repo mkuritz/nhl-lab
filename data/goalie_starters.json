@@ -242,69 +242,104 @@
 "name": "Colten Ellis",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020499|EDM": {
 "id": 8477465,
 "name": "Tristan Jarry",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020500|MTL": {
 "id": 8484170,
 "name": "Jacob Fowler",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020501|OTT": {
 "id": 8476999,
 "name": "Linus Ullmark",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
+},
+"2026020502|BOS": {
+"id": 8480022,
+"name": "Michael DiPietro",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020503|FLA": {
 "id": 8474593,
 "name": "Jacob Markstrom",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
+},
+"2026020503|PIT": {
+"id": 8481668,
+"name": "Arturs Silovs",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020504|CGY": {
 "id": 8481692,
 "name": "Dustin Wolf",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020504|NYI": {
 "id": 8478009,
 "name": "Ilya Sorokin",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020505|CBJ": {
 "id": 8482982,
 "name": "Jet Greaves",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020505|MIN": {
 "id": 8479406,
 "name": "Filip Gustavsson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
+},
+"2026020506|CHI": {
+"id": 8482123,
+"name": "Drew Commesso",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-10T13:01-05:00"
 },
 "2026020506|WPG": {
 "id": 8482076,
 "name": "Nico Daws",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-10T12:01-05:00"
+"ts": "2026-12-10T13:01-05:00"
+},
+"2026020507|UTA": {
+"id": 8478872,
+"name": "Karel Vejmelka",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-10T13:01-05:00"
+},
+"2026020508|VAN": {
+"id": 8482447,
+"name": "Leevi Meril\u00e4inen",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-10T13:01-05:00"
 }
 }
