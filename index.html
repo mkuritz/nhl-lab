@@ -487,7 +487,11 @@ async function player(id,inModal=false){const p=await fetchPlayerObj(id);
  return h+'<p class="small m">Shot-attempt (CF%) data: MoneyPuck.com.</p>'}
 const W=()=>(ls.get('watch',[])||[]).map(Number).filter(Boolean);
 function starBtn(id){id=+id;const on=W().includes(id);return `<button class="star" title="Watchlist" onclick="togW(${id});event.stopPropagation()">${on?'★':'☆'}</button>`}
-function togW(id){id=+id;let w=W();w=w.includes(id)?w.filter(x=>x!==id):[...w,id];ls.set('watch',w);route()}
+window.SL_OWN_SLIP=true;
+function mirrorW(id,on,quiet){if(!window.SLTray)return;const p=(D.players||[]).find(x=>x.id===id);if(SLTray.isWatched({sport:'nhl',aid:id})!==on)SLTray.watch({sport:'nhl',aid:id,name:p?p.name:String(id),team:p?p.team:'',lab:'nhllab'},quiet)}
+function togW(id){id=+id;let w=W();w=w.includes(id)?w.filter(x=>x!==id):[...w,id];ls.set('watch',w);try{mirrorW(id,w.includes(id))}catch(e){}route()}
+(window.SL_TRAY_HOOKS=window.SL_TRAY_HOOKS||{}).nhllab=function(e){const id=+e.ref_id;ls.set('watch',W().filter(x=>x!==id));route()};
+(function seedW(n){if(ls.get('wseed',0))return;if(!(D.players&&D.players.length)||!window.SLTray||!window.SLData){if(n<25)setTimeout(()=>seedW(n+1),1000);return}try{W().forEach(id=>mirrorW(id,true,true));ls.set('wseed',1)}catch(e){}})(0);
 function sugWatch(){const have=new Set(W());const out=[],seen=new Set();
   const push=(pid,why)=>{pid=+pid;if(!pid||have.has(pid)||seen.has(pid))return;seen.add(pid);const p=D.players.find(x=>x.id===pid);if(p)out.push({pid,name:p.name,team:p.team,pos:p.pos,why})};
   (D.hot||[]).filter(x=>x.hotScore!=null).slice(0,12).forEach(x=>push(x.pid,'Hottest'));
