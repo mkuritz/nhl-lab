@@ -320,5 +320,19 @@
 "source": "Team reports",
 "status": "Likely",
 "ts": "2026-12-10T21:06-05:00"
+},
+"2026020510|DET": {
+"id": 8480193,
+"name": "Daniil Tarasov",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-11T01:51-05:00"
+},
+"2026020512|NYI": {
+"id": 8473575,
+"name": "Semyon Varlamov",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-11T01:51-05:00"
 }
 }
