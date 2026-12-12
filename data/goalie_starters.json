@@ -242,41 +242,69 @@
 "name": "Connor Hellebuyck",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-12T11:01-05:00"
+"ts": "2026-12-12T11:46-05:00"
 },
 "2026020515|CBJ": {
 "id": 8475660,
 "name": "Cam Talbot",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-12T11:01-05:00"
+"ts": "2026-12-12T11:46-05:00"
 },
 "2026020515|MTL": {
 "id": 8482487,
 "name": "Jakub Dobes",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-12T11:01-05:00"
+"ts": "2026-12-12T11:46-05:00"
 },
 "2026020517|MIN": {
 "id": 8482661,
 "name": "Jesper Wallstedt",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-12T11:01-05:00"
+"ts": "2026-12-12T11:46-05:00"
 },
 "2026020518|BUF": {
 "id": 8480045,
 "name": "Ukko-Pekka Luukkonen",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-12T11:01-05:00"
+"ts": "2026-12-12T11:46-05:00"
+},
+"2026020519|TOR": {
+"id": 8476932,
+"name": "Anthony Stolarz",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-12T11:46-05:00"
+},
+"2026020520|EDM": {
+"id": 8482221,
+"name": "Devon Levi",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-12T11:46-05:00"
+},
+"2026020520|OTT": {
+"id": 8476999,
+"name": "Linus Ullmark",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-12T11:46-05:00"
 },
 "2026020522|CHI": {
 "id": 8481519,
 "name": "Spencer Knight",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-12T11:01-05:00"
+"ts": "2026-12-12T11:46-05:00"
+},
+"2026020523|DAL": {
+"id": 8479979,
+"name": "Jake Oettinger",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-12T11:46-05:00"
 }
 }
