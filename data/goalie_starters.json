@@ -389,13 +389,20 @@
 "name": "Jet Greaves",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-13T16:46-05:00"
+"ts": "2026-12-13T17:36-05:00"
 },
 "2026020528|NYR": {
 "id": 8482193,
 "name": "Dylan Garand",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-13T16:46-05:00"
+"ts": "2026-12-13T17:36-05:00"
+},
+"2026020529|TOR": {
+"id": 8475683,
+"name": "Sergei Bobrovsky",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-13T17:36-05:00"
 }
 }
