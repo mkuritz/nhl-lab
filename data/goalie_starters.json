@@ -1,46 +1,4 @@
 {
-"2026020496|DET": {
-"id": 8480193,
-"name": "Daniil Tarasov",
-"source": "Team reports",
-"status": "Confirmed",
-"ts": "2026-12-09T19:06-05:00"
-},
-"2026020496|NJD": {
-"id": 8476945,
-"name": "Connor Hellebuyck",
-"source": "Team reports",
-"status": "Confirmed",
-"ts": "2026-12-09T19:06-05:00"
-},
-"2026020497|DAL": {
-"id": 8479979,
-"name": "Jake Oettinger",
-"source": "Team reports",
-"status": "Confirmed",
-"ts": "2026-12-09T19:06-05:00"
-},
-"2026020497|TOR": {
-"id": 8475683,
-"name": "Sergei Bobrovsky",
-"source": "Team reports",
-"status": "Confirmed",
-"ts": "2026-12-09T19:06-05:00"
-},
-"2026020498|LAK": {
-"id": 8475311,
-"name": "Darcy Kuemper",
-"source": "Team reports",
-"status": "Confirmed",
-"ts": "2026-12-09T21:36-05:00"
-},
-"2026020498|SJS": {
-"id": 8482137,
-"name": "Yaroslav Askarov",
-"source": "Team reports",
-"status": "Confirmed",
-"ts": "2026-12-09T21:36-05:00"
-},
 "2026020499|BUF": {
 "id": 8481551,
 "name": "Colten Ellis",
