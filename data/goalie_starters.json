@@ -277,90 +277,97 @@
 "name": "Jeremy Swayman",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
+},
+"2026020551|STL": {
+"id": 8480981,
+"name": "Joel Hofer",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020552|CGY": {
 "id": 8481692,
 "name": "Dustin Wolf",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020552|TBL": {
 "id": 8483710,
 "name": "Dennis Hildeby",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020553|NJD": {
 "id": 8476945,
 "name": "Connor Hellebuyck",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020554|LAK": {
 "id": 8475311,
 "name": "Darcy Kuemper",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020554|PIT": {
 "id": 8483703,
 "name": "Sergei Murashov",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020555|DET": {
 "id": 8485545,
 "name": "Michal Postava",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020555|WSH": {
 "id": 8480313,
 "name": "Logan Thompson",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020556|CBJ": {
 "id": 8475660,
 "name": "Cam Talbot",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020557|DAL": {
 "id": 8479193,
 "name": "Casey DeSmith",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020557|EDM": {
 "id": 8482221,
 "name": "Devon Levi",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020558|CAR": {
 "id": 8483548,
 "name": "Brandon Bussi",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 },
 "2026020558|UTA": {
 "id": 8478872,
 "name": "Karel Vejmelka",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-17T17:45-05:00"
+"ts": "2026-12-17T18:16-05:00"
 }
 }
