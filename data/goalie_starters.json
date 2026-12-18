@@ -314,11 +314,25 @@
 "status": "Confirmed",
 "ts": "2026-12-17T20:36-05:00"
 },
+"2026020560|CHI": {
+"id": 8482123,
+"name": "Drew Commesso",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-18T08:01-05:00"
+},
+"2026020560|OTT": {
+"id": 8476999,
+"name": "Linus Ullmark",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-18T08:01-05:00"
+},
 "2026020564|MIN": {
 "id": 8479406,
 "name": "Filip Gustavsson",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T03:06-05:00"
+"ts": "2026-12-18T08:01-05:00"
 }
 }
