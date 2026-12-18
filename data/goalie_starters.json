@@ -319,14 +319,14 @@
 "name": "Colten Ellis",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020559|MTL": {
 "id": 8482487,
 "name": "Jakub Dobes",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020560|CHI": {
 "id": 8482123,
@@ -347,69 +347,76 @@
 "name": "Juuse Saros",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020561|NYR": {
 "id": 8476914,
 "name": "Joonas Korpisalo",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020562|DET": {
 "id": 8476434,
 "name": "John Gibson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020562|PHI": {
 "id": 8479361,
 "name": "Joseph Woll",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020563|PIT": {
 "id": 8481668,
 "name": "Arturs Silovs",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
+},
+"2026020563|SEA": {
+"id": 8478916,
+"name": "Joey Daccord",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020564|ANA": {
 "id": 8478024,
 "name": "Ville Husso",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020564|MIN": {
 "id": 8479406,
 "name": "Filip Gustavsson",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020565|COL": {
 "id": 8475809,
 "name": "Scott Wedgewood",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020566|NYI": {
 "id": 8478009,
 "name": "Ilya Sorokin",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 },
 "2026020566|VGK": {
 "id": 8479394,
 "name": "Carter Hart",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T18:31-05:00"
+"ts": "2026-12-18T18:46-05:00"
 }
 }
