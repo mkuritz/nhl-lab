@@ -398,25 +398,32 @@
 "status": "Confirmed",
 "ts": "2026-12-18T20:06-05:00"
 },
+"2026020565|CAR": {
+"id": 8481611,
+"name": "Pyotr Kochetkov",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-18T20:51-05:00"
+},
 "2026020565|COL": {
 "id": 8475809,
 "name": "Scott Wedgewood",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T20:36-05:00"
+"ts": "2026-12-18T20:51-05:00"
 },
 "2026020566|NYI": {
 "id": 8478009,
 "name": "Ilya Sorokin",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T20:36-05:00"
+"ts": "2026-12-18T20:51-05:00"
 },
 "2026020566|VGK": {
 "id": 8479394,
 "name": "Carter Hart",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T20:36-05:00"
+"ts": "2026-12-18T20:51-05:00"
 }
 }
