@@ -277,55 +277,62 @@
 "name": "Michael DiPietro",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T10:46-05:00"
+"ts": "2026-12-19T11:36-05:00"
 },
 "2026020567|NJD": {
 "id": 8474596,
 "name": "Jake Allen",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T10:46-05:00"
+"ts": "2026-12-19T11:36-05:00"
 },
 "2026020568|FLA": {
 "id": 8474593,
 "name": "Jacob Markstrom",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T10:46-05:00"
+"ts": "2026-12-19T11:36-05:00"
 },
 "2026020569|EDM": {
 "id": 8477465,
 "name": "Tristan Jarry",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T10:46-05:00"
+"ts": "2026-12-19T11:36-05:00"
 },
 "2026020570|TOR": {
 "id": 8476932,
 "name": "Anthony Stolarz",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-19T10:46-05:00"
+"ts": "2026-12-19T11:36-05:00"
+},
+"2026020571|WSH": {
+"id": 8480313,
+"name": "Logan Thompson",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-19T11:36-05:00"
 },
 "2026020572|CBJ": {
 "id": 8482982,
 "name": "Jet Greaves",
 "source": "Team reports",
-"status": "Likely",
-"ts": "2026-12-19T10:46-05:00"
+"status": "Confirmed",
+"ts": "2026-12-19T11:36-05:00"
 },
 "2026020573|MIN": {
 "id": 8482661,
 "name": "Jesper Wallstedt",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T10:46-05:00"
+"ts": "2026-12-19T11:36-05:00"
 },
 "2026020574|WPG": {
 "id": 8479973,
 "name": "Stuart Skinner",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-19T10:46-05:00"
+"ts": "2026-12-19T11:36-05:00"
 }
 }
