@@ -271,5 +271,26 @@
 "source": "Team reports",
 "status": "Confirmed",
 "ts": "2026-12-18T21:56-05:00"
+},
+"2026020567|BOS": {
+"id": 8480022,
+"name": "Michael DiPietro",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-19T01:51-05:00"
+},
+"2026020569|EDM": {
+"id": 8477465,
+"name": "Tristan Jarry",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-19T01:51-05:00"
+},
+"2026020573|MIN": {
+"id": 8482661,
+"name": "Jesper Wallstedt",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-19T01:51-05:00"
 }
 }
