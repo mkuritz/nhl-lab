@@ -305,62 +305,83 @@
 "name": "Tristan Jarry",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020570|TBL": {
 "id": 8483710,
 "name": "Dennis Hildeby",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020570|TOR": {
 "id": 8476932,
 "name": "Anthony Stolarz",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020571|WSH": {
 "id": 8480313,
 "name": "Logan Thompson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020572|CBJ": {
 "id": 8482982,
 "name": "Jet Greaves",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020572|LAK": {
 "id": 8476341,
 "name": "Anton Forsberg",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020573|MIN": {
 "id": 8482661,
 "name": "Jesper Wallstedt",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
+},
+"2026020573|MTL": {
+"id": 8484170,
+"name": "Jacob Fowler",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020574|DAL": {
 "id": 8479979,
 "name": "Jake Oettinger",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 },
 "2026020574|WPG": {
 "id": 8479973,
 "name": "Stuart Skinner",
 "source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-19T14:01-05:00"
+},
+"2026020575|SJS": {
+"id": 8482137,
+"name": "Yaroslav Askarov",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-19T14:01-05:00"
+},
+"2026020575|VAN": {
+"id": 8482447,
+"name": "Leevi Meril\u00e4inen",
+"source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-19T12:36-05:00"
+"ts": "2026-12-19T14:01-05:00"
 }
 }
