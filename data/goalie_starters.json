@@ -389,34 +389,34 @@
 "name": "Ville Husso",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T19:36-05:00"
+"ts": "2026-12-18T19:51-05:00"
 },
 "2026020564|MIN": {
 "id": 8479406,
 "name": "Filip Gustavsson",
 "source": "Team reports",
-"status": "Likely",
-"ts": "2026-12-18T19:36-05:00"
+"status": "Confirmed",
+"ts": "2026-12-18T19:51-05:00"
 },
 "2026020565|COL": {
 "id": 8475809,
 "name": "Scott Wedgewood",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T19:36-05:00"
+"ts": "2026-12-18T19:51-05:00"
 },
 "2026020566|NYI": {
 "id": 8478009,
 "name": "Ilya Sorokin",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-18T19:36-05:00"
+"ts": "2026-12-18T19:51-05:00"
 },
 "2026020566|VGK": {
 "id": 8479394,
 "name": "Carter Hart",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-18T19:36-05:00"
+"ts": "2026-12-18T19:51-05:00"
 }
 }
