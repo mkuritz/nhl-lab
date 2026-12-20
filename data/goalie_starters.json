@@ -349,11 +349,25 @@
 "status": "Confirmed",
 "ts": "2026-12-19T21:52-05:00"
 },
+"2026020577|CHI": {
+"id": 8482123,
+"name": "Drew Commesso",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-20T07:16-05:00"
+},
+"2026020577|OTT": {
+"id": 8476999,
+"name": "Linus Ullmark",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-20T07:16-05:00"
+},
 "2026020584|COL": {
 "id": 8484996,
 "name": "Ilya Nabokov",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-20T06:46-05:00"
+"ts": "2026-12-20T07:16-05:00"
 }
 }
