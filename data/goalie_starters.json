@@ -314,11 +314,46 @@
 "status": "Confirmed",
 "ts": "2026-12-20T12:39-05:00"
 },
+"2026020585|TOR": {
+"id": 8475683,
+"name": "Sergei Bobrovsky",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-21T13:49-05:00"
+},
+"2026020585|WSH": {
+"id": 8480313,
+"name": "Logan Thompson",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-21T13:49-05:00"
+},
 "2026020586|FLA": {
 "id": 8474593,
 "name": "Jacob Markstrom",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-21T11:04-05:00"
+"ts": "2026-12-21T13:49-05:00"
+},
+"2026020586|STL": {
+"id": 8476412,
+"name": "Jordan Binnington",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-21T13:49-05:00"
+},
+"2026020587|CBJ": {
+"id": 8475660,
+"name": "Cam Talbot",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-21T13:49-05:00"
+},
+"2026020588|VAN": {
+"id": 8482447,
+"name": "Leevi Meril\u00e4inen",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-21T13:49-05:00"
 }
 }
