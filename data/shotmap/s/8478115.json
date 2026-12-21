@@ -1,1 +1,1 @@
-{"id":8478115,"name":"Pierre Engvall","team":"NYI","pos":"L","toi":{"cur":[2,11.4,0.0],"prev":[null,null,null]},"shots":[[68,27,"wrist","5v5",0,0.036,1771,0]],"games":[1771],"tonight":{"goalie":{"id":8482193,"name":"Dylan Garand","status":"Confirmed","rest":1,"b2b":false},"opp":"NYR","match":null,"pG":0.107,"eG":null}}
+{"id":8478115,"name":"Pierre Engvall","team":"NYI","pos":"L","toi":{"cur":[3,11.4,0.0],"prev":[null,null,null]},"shots":[[68,27,"wrist","5v5",0,0.036,1771,0],[80,-1,"tip-in","5v5",1,0.095,1893,0]],"games":[1771,1893]}
