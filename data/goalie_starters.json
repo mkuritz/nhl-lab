@@ -186,20 +186,34 @@
 "name": "Jake Oettinger",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-27T17:36-05:00"
+"ts": "2026-12-27T18:15-05:00"
+},
+"2026020616|BOS": {
+"id": 8480022,
+"name": "Michael DiPietro",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-27T18:15-05:00"
 },
 "2026020616|NJD": {
 "id": 8474596,
 "name": "Jake Allen",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-27T17:36-05:00"
+"ts": "2026-12-27T18:15-05:00"
+},
+"2026020617|NYI": {
+"id": 8473575,
+"name": "Semyon Varlamov",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-27T18:15-05:00"
 },
 "2026020617|OTT": {
 "id": 8476999,
 "name": "Linus Ullmark",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-27T17:36-05:00"
+"ts": "2026-12-27T18:15-05:00"
 }
 }
