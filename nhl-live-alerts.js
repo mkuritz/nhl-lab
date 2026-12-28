@@ -1,9 +1,12 @@
 /* NHL Lab: Live tab "Shots Without a Point" (Look at for 1+ point live).
-   Data: https://betlab.sportslabshq.com/data/nhl_live_alerts.json + nhl_live_record.json (box-side runner, every ~2 min).
+   Data: https://nhl-live-alerts.kuritzmike.workers.dev/data/nhl_live_alerts.json + nhl_live_record.json (live Worker),
+   falling back to https://betlab.sportslabshq.com/data/ copies if the Worker fails, times out, or returns non-OK/invalid JSON.
    Display only. Results & Record sits at the bottom in one collapsible section. */
 (function(){
 'use strict';
 const BL='https://betlab.sportslabshq.com/data/';
+const WK='https://nhl-live-alerts.kuritzmike.workers.dev/data/';
+const WK_TIMEOUT=8000;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const POS={C:'C',L:'LW',R:'RW',D:'D'};
 const pct=v=>v==null?'—':(+v).toFixed(1)+'%';
@@ -88,8 +91,23 @@ function draw(){
 
 async function load(){
   const v=Math.floor(Date.now()/6e4);
-  const get=u=>fetch(u+'?v='+v,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [a,r]=await Promise.all([get(BL+'nhl_live_alerts.json'),get(BL+'nhl_live_record.json')]);
+  const fetchJson=(u,ms)=>{
+    const ac=typeof AbortController!=='undefined'?new AbortController():null;
+    const t=ac&&ms?setTimeout(()=>ac.abort(),ms):null;
+    return fetch(u+'?v='+v,{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>{if(t)clearTimeout(t)});
+  };
+  const isObj=j=>!!j&&typeof j==='object'&&!Array.isArray(j);
+  // Each file: Worker first; Bet Lab copy only if the Worker fails, times out, is non-OK, or is not the expected JSON shape.
+  const get=async(file,valid)=>{
+    const w=await fetchJson(WK+file,WK_TIMEOUT);
+    if(isObj(w)&&valid(w))return w;
+    const b=await fetchJson(BL+file);
+    return isObj(b)?b:null;
+  };
+  const [a,r]=await Promise.all([
+    get('nhl_live_alerts.json',j=>Array.isArray(j.alerts)),
+    get('nhl_live_record.json',j=>j.n!=null||j.hits!=null)
+  ]);
   if(a)LV=a; if(r)RC=r;
   draw();
 }
