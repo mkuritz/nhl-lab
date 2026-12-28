@@ -6,7 +6,10 @@ const pc=x=>x==null?'–':Math.round(x*100)+'%',f=(x,n=2)=>x==null?'–':(+x).to
 const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const cache={};
 async function J(u){if(!cache[u]){cache[u]=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)}return cache[u]}
-async function odds(days){const m={};for(const d of days){const j=await J('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates='+d.replace(/-/g,''));(j?.events||[]).forEach(e=>{const c=e.competitions[0],o=(c.odds||[])[0];const ab=x=>AB[x.team.abbreviation]||x.team.abbreviation;const h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away');if(h&&a)m[ab(a)+'@'+ab(h)]={det:o?.details,ou:o?.overUnder,src:'Book A',st:c.status?.type?.state}})}return m}
+async function odds(days){const m={};const j=await J('https://betlab.sportslabshq.com/data/games_nhl.json?v='+Math.floor(Date.now()/3e5));const rows=Array.isArray(j)?j:(j&&Array.isArray(j.games)?j.games:[]);const etD=t=>{const x=new Date(t);return isNaN(x)?'':x.toLocaleDateString('en-CA',{timeZone:'America/New_York'})};const ab=x=>AB[x]||x;const ml=x=>x==null||x===''||isNaN(+x)?null:(+x>0?'+'+ +x:String(+x));rows.forEach(g=>{if(!g||!g.away||!g.home)return;const d=g.date||etD(g.time);if(days&&days.length&&d&&!days.includes(d))return;const a=ab(g.away),h=ab(g.home);let det=g.details?String(g.details).replace(/^([A-Z]+)/,x=>ab(x)):null;if(!det&&(g.mla!=null||g.mlh!=null)){if(g.mlh!=null&&(g.mla==null||+g.mlh<=+g.mla))det=h+' '+ml(g.mlh);else if(g.mla!=null)det=a+' '+ml(g.mla)}if(!det&&g.total==null&&g.spread==null)return;const o={det,ou:g.total??g.overUnder??null,src:'Book A',st:'pre',date:d,spread:g.spread,mla:g.mla,mlh:g.mlh,a,h};m[a+'@'+h]=o;if(d)m[d+'|'+a+'@'+h]=o});return m}
+function lineOf(O,g){return O[g.date+'|'+g.away+'@'+g.home]||null}
+function puck(o){if(o.spread==null||o.spread===''||isNaN(+o.spread))return '';const sp=+o.spread;const hs=sp>0?'+'+sp:String(sp);const as_=(-sp)>0?'+'+(-sp):String(-sp);return `Puck line ${E(o.a)} ${E(as_)} / ${E(o.h)} ${E(hs)}`}
+function mls(o){const ml=x=>x==null||x===''||isNaN(+x)?null:(+x>0?'+'+ +x:String(+x));if(o.mla==null&&o.mlh==null)return '';return `ML ${E(o.a)} ${E(ml(o.mla)??'–')} / ${E(o.h)} ${E(ml(o.mlh)??'–')}`}
 function rank(T,key,asc){const s=Object.entries(T).filter(([k,t])=>t.cur&&t.cur.gp).sort((x,y)=>asc?x[1].cur[key]-y[1].cur[key]:y[1].cur[key]-x[1].cur[key]);const r={};s.forEach(([k],i)=>r[k]=i+1);return r}
 async function render(el,opt){opt=opt||{};const base=opt.base||'https://nhllab.sportslabshq.com/data/';const plink=opt.plink||((id,n)=>`<a class="nhl-pl-link" data-pid="${E(id)}" href="https://nhllab.sportslabshq.com/#player/${encodeURIComponent(id)}" target="_blank" rel="noopener">${E(n)}</a>`);
 el.innerHTML='<div class="card empty" style="padding:16px">Loading NHL Sports Analyst…</div>';
@@ -14,15 +17,15 @@ const v='?v='+Math.floor(Date.now()/3e5);const [meta,T,G0,P,S,H]=await Promise.a
 if(!T||!G0||!P||!S){el.innerHTML='<div class="card empty" style="padding:16px">NHL analyst data is unavailable right now.</div>';return}
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
 const G=G0.filter(g=>g.state==='FUT'&&g.date>=today).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);const days=[...new Set(G.map(g=>g.date))].slice(0,2);
-const O=await odds(days);const GG=G.filter(g=>days.includes(g.date)).filter(g=>{const o=O[g.away+'@'+g.home];return !o||!o.st||o.st==='pre'});
+const O=await odds(days);const GG=G.filter(g=>days.includes(g.date));
 const N=Object.keys(T).length,off=rank(T,'gfpg'),def=rank(T,'gapg',true),pp=rank(T,'pp'),pk=rank(T,'pk');
 const gl=(gid,t)=>(S.goalies||[]).find(x=>x.gid===gid&&x.team===t);
 const injOf=t=>P.filter(p=>p.team===t&&p.inj&&!/day-to-day/i.test(p.inj.status)&&((p.prev&&p.prev.p>=30)||(p.cur&&p.cur.p>=5)||p.pos==='G'));
 const rec=t=>{const x=T[t];return E(`${x.w}-${x.l}-${x.otl}${x.streak?' · '+x.streak:''}`)};
 const bundles=[];
-const cards=GG.map(g=>{const a=g.away,h=g.home,A=T[a],Hh=T[h];if(!A||!Hh)return '';const s=[];const o=O[a+'@'+h];
+const cards=GG.map(g=>{const a=g.away,h=g.home,A=T[a],Hh=T[h];if(!A||!Hh)return '';const s=[];const o=lineOf(O,g);
 s.push(`<b>${E(a)}</b> ${rec(a)} (${E(A.road)} road) vs <b>${E(h)}</b> ${rec(h)} (${E(Hh.home)} home)`);
-if(o&&o.det)s.push(`Market: <b>${E(o.det)}</b>, total ${E(o.ou)} <span class="mut" style="font-size:11px">(${E(o.src)})</span>`);
+if(o&&(o.det||o.ou!=null||o.spread!=null||o.mla!=null||o.mlh!=null)){const bits=[];if(o.det)bits.push(`<b>${E(o.det)}</b>`);if(o.ou!=null)bits.push(`total ${E(o.ou)}`);const px=[puck(o),mls(o)].filter(Boolean);s.push(`Market: ${bits.join(', ')}${px.length?(bits.length?' · ':'')+px.join(' · '):''} <span class="mut" style="font-size:11px">(${E(o.src)})</span>`)}
 const ga=gl(g.id,a),gh=gl(g.id,h);
 const gs=x=>{if(!x||!x.goalie)return'–';const nm=x.gid_?plink(x.gid_,x.goalie):E(x.goalie);const wk=x.weak_goalie||((x.sv!=null&&x.sv<=0.892)&&((x.l10_sv!=null&&x.l10_sv<=0.888)||(x.l10_gsax!=null&&x.l10_gsax<=-1.8)));return `${nm} ${sv(x.l10_sv??x.sv)}${wk?` <b style="color:#f87171">weak crease${x.l10_gsax!=null?' ('+(x.l10_gsax>0?'+':'')+f(x.l10_gsax,1)+' GSAx)':''}</b>`:''}`};
 if(ga||gh)s.push(`Goalies: ${gs(ga)} vs ${gs(gh)} <span class="mut" style="font-size:11px">(${E((ga||gh).status||'Projected')})</span>`);
