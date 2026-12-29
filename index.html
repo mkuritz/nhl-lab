@@ -39,6 +39,20 @@ input,select{background:var(--p2);color:var(--t);border:1px solid var(--b);borde
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)!important}.grid>*{min-width:0}.brand{display:none}.badge{display:none}main{padding:10px}th,td{padding:6px 5px}.hide-m{display:none}}
 
 .np .cand{opacity:.55;filter:grayscale(.6)}.np .cand:hover{opacity:.85}.pill.edge{background:#22c55e;color:#04210f;font-weight:800}
+.sl-search-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 12px}
+.sl-search-wrap{position:relative;flex:1;min-width:210px;max-width:340px}
+.sl-search{width:100%;box-sizing:border-box;background:var(--p2);color:var(--t);border:1px solid var(--b);border-radius:999px;padding:8px 36px 8px 14px;min-height:38px;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s}
+.sl-search::placeholder{color:var(--m)}
+.sl-search:focus{border-color:var(--a);box-shadow:0 0 0 2px rgba(79,195,255,.18)}
+.sl-search-clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:999px;border:1px solid var(--b);background:var(--p);color:var(--m);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;padding:0}
+.sl-search-clr:hover{color:var(--t);border-color:var(--a)}
+.sl-unp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.sl-unp-head h3{margin:0}
+.sl-toggle-pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;background:var(--p2);color:var(--a);border:1px solid var(--b);cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s}
+.sl-toggle-pill:hover{border-color:var(--a);background:#182442}
+.pill.stag-ir{background:#2c2206;border-color:#85640e;color:#fbbf24}
+.pill.stag-toi{background:#16203a;border-color:#3b4d7a;color:#93c5fd}
+.pill.stag-gp{background:#1c1638;border-color:#4b398f;color:#c4b5fd}
 .game-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .game-strip a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:var(--p);border:1px solid var(--b);color:var(--m);font-size:12px;font-weight:700;white-space:nowrap}
 .game-strip a.on{background:var(--a);color:#000;border-color:var(--a)}
@@ -226,29 +240,65 @@ function res(r,k){const x=(LIVE.stats||{})[r.pid];if(!x||x[3]!==r.gid)return'';c
 const per=+L.period||0,clk=fin?'Final':(per?(per>3?'OT':'P'+per)+' '+(L.clock||''):'Live'),gt=(x[4]||[]).join(' · '),pr=fin?100:Math.min(100,Math.round(100*(per-1+0.5)/3));
 const st=`${g}G ${a}A · ${sg} SOG${gt?' · G '+gt:''} · ${clk}`;const c=hit?'var(--g,#4ade80)':fin?'var(--r,#f87171)':'#facc15';
 return `<div class="small" style="font-weight:700;color:${c}">${hit?'✓':fin?'✗':'●'} ${st}</div>${!fin&&!hit?`<div style="height:3px;background:#ffffff1a;border-radius:2px;margin-top:2px"><div style="height:3px;width:${pr}%;background:${c};border-radius:2px"></div></div>`:''}`}
-function slTabs(R,day){const t=ls.get('sltab','pts'),n=+ls.get('sln',25),smode=ls.get('slsort','prob');const T=[['goals','Goals'],['pts','Points'],['shots','Shots'],['streaks','Streaks'],['hit','Results']];
-const SORTS=[['prob','🔥 Highest Probability ↓'],['edge','📈 Edge % ↓'],['xg','🎯 xG / xSOG ↓']];
-let h=`<div class="filters" style="justify-content:space-between;align-items:center"><div>${T.map(([v,l])=>`<a class="pill" style="${v===t?'background:var(--a);color:#000':''}" onclick="ls.set('sltab','${v}');ls.set('sln',25);route()">${l}</a>`).join('')}</div>${(t==='goals'||t==='pts'||t==='shots')?`<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span class="small m" style="margin-right:2px">Sort:</span>${SORTS.map(([sv,sl])=>`<a class="pill" style="${sv===smode?'background:var(--g);color:#04210f':''}" onclick="ls.set('slsort','${sv}');route()">${sl}</a>`).join('')}</div>`:''}</div>`;
-const more=L=>L.length>n?`<div style="text-align:center;margin-top:8px"><a class="pill" onclick="ls.set('sln',${n+25});route()">Show more (${L.length-n} left)</a></div>`:'';
-if(t==='goals'||t==='pts'||t==='shots'){const k={goals:'pG',pts:'pP',shots:'p3S'}[t],lab={goals:'to score',pts:'for a point',shots:'3+ shots'}[t];
+let _slCtx=null;
+function slMatch(r,q){if(!q)return true;const s=q.toLowerCase().trim(),sn=nmk(q);if(!s)return true;return (r.name&&r.name.toLowerCase().includes(s))||(sn&&nmk(r.name).includes(sn))||(r.team&&r.team.toLowerCase().includes(s))||(r.opp&&r.opp.toLowerCase().includes(s))||(r.status_tag&&r.status_tag.toLowerCase().includes(s))}
+function slFilter(v){ls.set('slq',v||'');const el=document.getElementById('nhl-slate-lists');const clr=document.getElementById('nhl-sl-clr');if(clr)clr.style.display=v?'inline-flex':'none';if(el&&_slCtx)el.innerHTML=slLists(_slCtx.R,_slCtx.day,_slCtx.t,_slCtx.n,_slCtx.smode,v||'')}
+function slToggleUnp(){ls.set('slunp',ls.get('slunp','0')==='1'?'0':'1');const el=document.getElementById('nhl-slate-lists');if(el&&_slCtx)el.innerHTML=slLists(_slCtx.R,_slCtx.day,_slCtx.t,_slCtx.n,_slCtx.smode,ls.get('slq',''))}
+function slLists(R,day,t,n,smode,q){
+ const k={goals:'pG',pts:'pP',shots:'p3S'}[t],lab={goals:'to score',pts:'for a point',shots:'3+ shots'}[t];
  const cmp=(a,b)=>smode==='edge'?(cmpDesc(edgeOf(a,k),edgeOf(b,k))||cmpDesc(mine(a,k),mine(b,k))):smode==='xg'?(cmpDesc(xgOf(a,k),xgOf(b,k))||cmpDesc(mine(a,k),mine(b,k))):(cmpDesc(mine(a,k),mine(b,k))||cmpDesc(xgOf(a,k),xgOf(b,k)));
- const L=[...R].sort(cmp);
- const E=[];if(t!=='shots'&&MKT.lock){const seen=new Set();MKT.lock.entries.filter(e=>e.k===k).sort((a,b)=>b.edge-a.edge).forEach(e=>{const r=R.find(x=>nmk(x.name)===e.key&&etD(e.start)===x.date);if(r&&!seen.has(r.pid)){seen.add(r.pid);E.push(r)}})}
+ const qTrim=(q||'').trim();
+ const rPids=new Set(R.map(r=>r.pid));
+ const TR=(D.slate?.tagged_rows||[]).filter(r=>r.date===day&&!rPids.has(r.pid));
+ const L=[...R].filter(r=>slMatch(r,qTrim)).sort(cmp);
+ const LT=[...TR].filter(r=>slMatch(r,qTrim)).sort(cmp);
+ let h='';
+ const E=[];if(!qTrim&&t!=='shots'&&MKT.lock){const seen=new Set();MKT.lock.entries.filter(e=>e.k===k).sort((a,b)=>b.edge-a.edge).forEach(e=>{const r=R.find(x=>nmk(x.name)===e.key&&etD(e.start)===x.date);if(r&&!seen.has(r.pid)){seen.add(r.pid);E.push(r)}})}
  if(E.length)h+=`<h3>Edge highlights <span class="small m" style="font-weight:500">· validated, largest edge ↓ · locked for the day</span></h3><div class="cand-grid">${E.map(r=>cand(r,k,lab)).join('')}</div>`;
- const hasLine=r=>!!(bookOf(r,k)||(k==='pG'?r.bG:k==='pP'?r.bP:window.slipHas&&slipHas(r,k))),LP=L.filter(hasLine),LN=L.filter(r=>!hasLine(r));
- const ex=r=>{const bits=[];if(r.flurry_xg!=null)bits.push('xG '+f(r.flurry_xg,2));if(r.xs!=null)bits.push('xSOG '+f(r.xs,1));const e=edgeOf(r,k);if(e!=null)bits.push((e>=0?'+':'')+ (Math.round(e*1000)/10).toFixed(1)+' pts edge');return bits.join(' · ')};
- const sortLbl=smode==='edge'?(k==='p3S'?'largest edge ↓':'largest edge ↓'):smode==='xg'?(k==='p3S'?'highest xSOG ↓':'highest xG ↓'):'highest probability ↓';
+ const hasLine=r=>!!(bookOf(r,k)||(k==='pG'?r.bG:k==='pP'?r.bP:window.slipHas&&slipHas(r,k)));
+ const LP=L.filter(hasLine),LN=[...L.filter(r=>!hasLine(r)),...LT];
+ const ex=r=>{const bits=[];if(r.flurry_xg!=null)bits.push('xG '+f(r.flurry_xg,2));if(r.xs!=null)bits.push('xSOG '+f(r.xs,1));const e=edgeOf(r,k);if(e!=null)bits.push((e>=0?'+':'')+(Math.round(e*1000)/10).toFixed(1)+' pts edge');return bits.join(' · ')};
+ const sortLbl=smode==='edge'?'largest edge ↓':smode==='xg'?(k==='p3S'?'highest xSOG ↓':'highest xG ↓'):'highest probability ↓';
  const nEdge=L.filter(r=>edgeOf(r,k)!=null).length;
  const when=day===new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'})?'tonight':fmtD(day);
  const sortNote=smode==='edge'&&!nEdge?'no book edge on this slate yet · falling back to probability':'('+((smode==='edge'?nEdge:L.length))+' skaters · '+sortLbl+')';
+ if(qTrim){
+  h+=`<div class="small m" style="margin-bottom:10px">Showing matches for <b style="color:var(--t)">"${esc(qTrim)}"</b> · ${LP.length} priced · ${LN.length} unpriced</div>`;
+  if(!LP.length&&!LN.length)return h+`<p class="small m">No skaters on this slate match "${esc(qTrim)}".</p>`;
+ }
+ const showAllUnp=!!qTrim||ls.get('slunp','0')==='1';
+ const unpLimit=showAllUnp?LN.length:10;
+ const lpLimit=qTrim?LP.length:n;
  if(LP.length){
-  h+=`<h3>Most likely ${when} · priced <span class="small m" style="font-weight:500">(${LP.length} priced · ${sortLbl})</span></h3><div class="cand-grid">${LP.slice(0,n).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
-  const nn=Math.max(10,n-LP.length);if(nn&&LN.length)h+=`<h3 style="color:var(--m,#8b97b0)">Projections · no line yet <span class="small m" style="font-weight:500">(${sortLbl})</span></h3><div class="cand-grid np">${LN.slice(0,nn).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+  h+=`<h3>Most likely ${when} · priced <span class="small m" style="font-weight:500">(${LP.length} priced · ${sortLbl})</span></h3><div class="cand-grid">${LP.slice(0,lpLimit).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+  if(!qTrim&&LP.length>n)h+=`<div style="text-align:center;margin:6px 0 12px"><a class="sl-toggle-pill" onclick="ls.set('sln',${n+25});route()">Show more priced (${LP.length-n} left)</a></div>`;
+  if(LN.length){
+   const togBtn=!qTrim&&LN.length>10?`<button type="button" class="sl-toggle-pill" id="nhl-unp-toggle" onclick="slToggleUnp()">${showAllUnp?'Show fewer (10)':'Show all unpriced ('+LN.length+')'}</button>`:'';
+   h+=`<div class="sl-unp-head"><h3 style="color:var(--m,#8b97b0)">Projections · no line yet <span class="small m" style="font-weight:500">(${LN.length} skaters · ${sortLbl})</span></h3>${togBtn}</div><div class="cand-grid np">${LN.slice(0,unpLimit).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+   if(!qTrim&&!showAllUnp&&LN.length>10)h+=`<div style="text-align:center;margin-top:8px"><button type="button" class="sl-toggle-pill" onclick="slToggleUnp()">Show all unpriced (${LN.length})</button></div>`;
+  }
  }else{
-  h+=`<h3>Most likely ${when} <span class="small m" style="font-weight:500">${sortNote.startsWith('(')?sortNote:'('+sortNote+')'}</span></h3><div class="cand-grid">${L.slice(0,n).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+  if(L.length){
+   h+=`<h3>Most likely ${when} <span class="small m" style="font-weight:500">${sortNote.startsWith('(')?sortNote:'('+sortNote+')'}</span></h3><div class="cand-grid">${L.slice(0,qTrim?L.length:n).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+   if(!qTrim&&L.length>n)h+=`<div style="text-align:center;margin:6px 0 12px"><a class="sl-toggle-pill" onclick="ls.set('sln',${n+25});route()">Show more (${L.length-n} left)</a></div>`;
+  }
+  if(LT.length){
+   const togBtn=!qTrim&&LT.length>10?`<button type="button" class="sl-toggle-pill" id="nhl-unp-toggle" onclick="slToggleUnp()">${showAllUnp?'Show fewer (10)':'Show all unpriced ('+LT.length+')'}</button>`:'';
+   h+=`<div class="sl-unp-head"><h3 style="color:var(--m,#8b97b0)">Projections · no line yet <span class="small m" style="font-weight:500">(${LT.length} skaters · ${sortLbl})</span></h3>${togBtn}</div><div class="cand-grid np">${LT.slice(0,showAllUnp?LT.length:10).map(r=>cand(r,k,lab,ex(r))).join('')}</div>`;
+  }
  }
  if(smode==='edge'&&!nEdge)h+=`<p class="small m">Edge % needs a book price on this prop line. None are available for this slate yet, so the order matches probability.</p>`;
- h+=more(L)}
+ return h;
+}
+function slTabs(R,day){const t=ls.get('sltab','pts'),n=+ls.get('sln',25),smode=ls.get('slsort','prob'),q=ls.get('slq','');const T=[['goals','Goals'],['pts','Points'],['shots','Shots'],['streaks','Streaks'],['hit','Results']];
+const SORTS=[['prob','🔥 Highest Probability ↓'],['edge','📈 Edge % ↓'],['xg','🎯 xG / xSOG ↓']];
+_slCtx={R,day,t,n,smode};
+let h=`<div class="filters" style="justify-content:space-between;align-items:center"><div>${T.map(([v,l])=>`<a class="pill" style="${v===t?'background:var(--a);color:#000':''}" onclick="ls.set('sltab','${v}');ls.set('sln',25);route()">${l}</a>`).join('')}</div>${(t==='goals'||t==='pts'||t==='shots')?`<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span class="small m" style="margin-right:2px">Sort:</span>${SORTS.map(([sv,sl])=>`<a class="pill" style="${sv===smode?'background:var(--g);color:#04210f':''}" onclick="ls.set('slsort','${sv}');route()">${sl}</a>`).join('')}</div>`:''}</div>`;
+const more=L=>L.length>n?`<div style="text-align:center;margin-top:8px"><a class="pill" onclick="ls.set('sln',${n+25});route()">Show more (${L.length-n} left)</a></div>`:'';
+if(t==='goals'||t==='pts'||t==='shots'){
+ h+=`<div class="sl-search-row"><div class="sl-search-wrap"><input id="nhl-sl-search" class="sl-search" type="text" autocomplete="off" spellcheck="false" placeholder="Search player or team…" value="${esc(q)}" oninput="slFilter(this.value)"><button id="nhl-sl-clr" type="button" class="sl-search-clr" style="display:${q?'inline-flex':'none'}" aria-label="Clear search" onclick="const i=document.getElementById('nhl-sl-search');if(i){i.value='';i.focus()}slFilter('')">×</button></div></div>`;
+ h+=`<div id="nhl-slate-lists">${slLists(R,day,t,n,smode,q)}</div>`;
+}
 else if(t==='streaks'){const ids=new Set(R.map(r=>r.pid)),H=(D.hot?.rows||D.hot||[]).filter(x=>ids.has(x.pid)&&x.ptStreak>=2).sort((a,b)=>b.ptStreak-a.ptStreak);
  h+=H.slice(0,n).map(x=>{const r=R.find(y=>y.pid===x.pid);return `<div>${starBtn(x.pid)}${pl(x.pid,x.name)} <span class="m small">${x.team} · ${r.home?'vs':'@'} ${r.opp} · ${pc(r.pP)} for a point</span> <b class="g" style="float:right">${x.ptStreak}-gm pt streak${x.gStreak>=2?' · '+x.gStreak+'G':''}</b>${hrPills(r,'pP')}${res(r,'pP')}</div>`}).join('')||'<span class="m small">No active streaks on this slate.</span>';h+=more(H)}
 else h+=resultsBlock(R);
@@ -320,7 +370,7 @@ function mpBadges(r){
   return (out.length?`<div class="mp-badges">${out.slice(0,4).join('')}</div>`:'')+vizStrip;
 }
 function cand(r,k,lab,extra=''){return `<div class="cand"><img loading="lazy" src="https://assets.nhle.com/mugs/nhl/latest/${r.pid}.png" onerror="this.style.visibility='hidden'" alt="">
-<div style="min-width:0;flex:1"><b>${pl(r.pid,r.name)}</b> <span class="m small">${r.team} ${r.pos} · ${r.home?'vs':'@'} ${r.opp}</span>${(r.h2hNotes||[]).map(n=>`<span class="pill ${KL[n.kind][1]}">${KL[n.kind][0]}</span>`).join('')}${r.weak_goalie?`<span class="pill bk" title="Opposing goalie struggling (${f(r.g_sv??r.gsv,3)} L10 SV%)">vs weak crease</span>`:''}${mpBadges(r)}
+<div style="min-width:0;flex:1"><b>${pl(r.pid,r.name)}</b> <span class="m small">${r.team} ${r.pos} · ${r.home?'vs':'@'} ${r.opp}</span>${r.status_tag?`<span class="pill ${r.status_tag==='Returning from IR'?'stag-ir':r.status_tag==='No NHL GP'?'stag-gp':'stag-toi'}">${esc(r.status_tag)}</span>`:''}${(r.h2hNotes||[]).map(n=>`<span class="pill ${KL[n.kind][1]}">${KL[n.kind][0]}</span>`).join('')}${r.weak_goalie?`<span class="pill bk" title="Opposing goalie struggling (${f(r.g_sv??r.gsv,3)} L10 SV%)">vs weak crease</span>`:''}${mpBadges(r)}
 ${(r.locked||(LIVE.stats||{})[r.pid]?.[3]===r.gid)?"":r.chips?`<div class="chips">${r.chips.map(c=>`<span>${esc(c)}</span>`).join('')}${extra?`<span>${extra}</span>`:''}</div>`:`<ul class="why">${(r.why||[]).slice(0,3).map(w=>`<li>${esc(sanitizeWhy(w))}</li>`).join('')}${extra?`<li>${extra}</li>`:''}</ul>`}${hrPills(r,k)}${bk(r,k)}</div><div class="pct">${pc(k==='pG'?mine(r,k):r[k])}<div class="small m">${(k==='pG'||k==='pP')?'model · ':''}${lab}</div>${res(r,k)}<div style="display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:5px">${window.slipBtn&&slipBtn(r,k)?slipBtn(r,k):`<a class="sl-bl-btn" href="https://betlab.sportslabshq.com/?sport=nhl&amp;addleg=${encodeURIComponent(r.name+"|"+(k==="pG"?"Goals":k==="p3S"?"Shots on Goal":"Points"))}" target="_blank" rel="noopener">➕ Bet Lab</a>`}<button type="button" class="sl-tail-btn" data-nhl-tail="${r.pid}|${k}">📸 Card</button></div>${FM()?(()=>{const wk=FX().weeks.find(w=>w.start<=r.date&&r.date<=w.end),q=wk&&FX().sk[r.pid]?.w[wk.key];return q?`<div class="small y">~${f(fsk(q.c)/q.n,1)} FP/gm</div>`:''})():''}</div></div>`}
 function notable(R){
  const L=[...R].filter(r=>r.h2hNotes&&r.h2hNotes.length).sort((a,b)=>(mine(b,'pP')||0)-(mine(a,'pP')||0));
