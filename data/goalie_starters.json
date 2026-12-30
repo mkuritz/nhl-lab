@@ -409,63 +409,70 @@
 "id": 8481519,
 "name": "Spencer Knight",
 "source": "Team reports",
-"status": "Likely",
-"ts": "2026-12-29T19:06-05:00"
+"status": "Confirmed",
+"ts": "2026-12-29T19:36-05:00"
+},
+"2026020631|VGK": {
+"id": 8478499,
+"name": "Adin Hill",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020632|CGY": {
 "id": 8481692,
 "name": "Dustin Wolf",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020632|SJS": {
 "id": 8477480,
 "name": "Eric Comrie",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020633|COL": {
 "id": 8475809,
 "name": "Scott Wedgewood",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020634|NJD": {
 "id": 8476945,
 "name": "Connor Hellebuyck",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020634|UTA": {
 "id": 8478872,
 "name": "Karel Vejmelka",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020635|PHI": {
 "id": 8478435,
 "name": "Dan Vladar",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020635|SEA": {
 "id": 8475831,
 "name": "Philipp Grubauer",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 },
 "2026020636|ANA": {
 "id": 8480843,
 "name": "Lukas Dostal",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-29T19:06-05:00"
+"ts": "2026-12-29T19:36-05:00"
 }
 }
