@@ -348,5 +348,26 @@
 "source": "Team reports",
 "status": "Confirmed",
 "ts": "2026-12-29T21:56-05:00"
+},
+"2026020637|NYI": {
+"id": 8478009,
+"name": "Ilya Sorokin",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2026-12-30T01:51-05:00"
+},
+"2026020637|WSH": {
+"id": 8480313,
+"name": "Logan Thompson",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-30T01:51-05:00"
+},
+"2026020639|BOS": {
+"id": 8480022,
+"name": "Michael DiPietro",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-30T01:51-05:00"
 }
 }
