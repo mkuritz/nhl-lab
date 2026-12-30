@@ -354,20 +354,27 @@
 "name": "Ilya Sorokin",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-30T08:26-05:00"
+"ts": "2026-12-30T11:01-05:00"
 },
 "2026020637|WSH": {
 "id": 8480313,
 "name": "Logan Thompson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-30T08:26-05:00"
+"ts": "2026-12-30T11:01-05:00"
+},
+"2026020638|FLA": {
+"id": 8474593,
+"name": "Jacob Markstrom",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-30T11:01-05:00"
 },
 "2026020639|BOS": {
 "id": 8480022,
 "name": "Michael DiPietro",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-30T08:26-05:00"
+"ts": "2026-12-30T11:01-05:00"
 }
 }
