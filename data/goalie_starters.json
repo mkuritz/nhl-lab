@@ -319,90 +319,104 @@
 "name": "Linus Ullmark",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020642|PIT": {
 "id": 8481668,
 "name": "Arturs Silovs",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
+},
+"2026020643|CAR": {
+"id": 8481611,
+"name": "Pyotr Kochetkov",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020643|DET": {
 "id": 8485545,
 "name": "Michal Postava",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020644|MTL": {
 "id": 8484170,
 "name": "Jacob Fowler",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020644|TBL": {
 "id": 8476883,
 "name": "Andrei Vasilevskiy",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020645|CBJ": {
 "id": 8475660,
 "name": "Cam Talbot",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020645|WSH": {
 "id": 8479292,
 "name": "Charlie Lindgren",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
+},
+"2026020646|STL": {
+"id": 8480981,
+"name": "Joel Hofer",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020647|COL": {
 "id": 8475809,
 "name": "Scott Wedgewood",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020647|UTA": {
 "id": 8478872,
 "name": "Karel Vejmelka",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020648|CGY": {
 "id": 8481692,
 "name": "Dustin Wolf",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020648|WPG": {
 "id": 8479973,
 "name": "Stuart Skinner",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020649|DAL": {
 "id": 8479193,
 "name": "Casey DeSmith",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 },
 "2026020649|NYR": {
 "id": 8476914,
 "name": "Joonas Korpisalo",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2026-12-31T13:36-05:00"
+"ts": "2026-12-31T14:06-05:00"
 }
 }
