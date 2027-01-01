@@ -333,20 +333,34 @@
 "name": "Akira Schmid",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2027-01-01T12:46-05:00"
+"ts": "2027-01-01T13:36-05:00"
+},
+"2026020650|NSH": {
+"id": 8481020,
+"name": "Justus Annunen",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2027-01-01T13:36-05:00"
 },
 "2026020652|ANA": {
 "id": 8476316,
 "name": "Laurent Brossoit",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2027-01-01T12:46-05:00"
+"ts": "2027-01-01T13:36-05:00"
 },
 "2026020654|MIN": {
 "id": 8482661,
 "name": "Jesper Wallstedt",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2027-01-01T12:46-05:00"
+"ts": "2027-01-01T13:36-05:00"
+},
+"2026020654|PIT": {
+"id": 8483703,
+"name": "Sergei Murashov",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2027-01-01T13:36-05:00"
 }
 }
