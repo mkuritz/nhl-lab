@@ -92,6 +92,8 @@ main{margin-left:204px;max-width:1520px;padding:18px 24px 60px}
 .hr-pill b{color:var(--t);font-weight:800}
 .hr-pill.hi{background:#0c2b20;border-color:#1d6b4c;color:var(--g)}
 .hr-pill.lo{background:#3a0f18;border-color:#7a1f30;color:var(--r)}
+.mg2-row .mg2-pill{white-space:normal;line-height:1.45}
+.mg2-row .mg2-seg{white-space:nowrap}
 .results-card{margin-top:18px}
 .filters a.pill{cursor:pointer}
 .mp-pill.exp{background:#2d121e;border-color:#882642;color:#fda4af}
@@ -337,7 +339,19 @@ function hrPills(r,k){const H=(D.hitRates||{})[r.pid]||(D.hitRates||{})[String(r
   h2html=fmt('Recent H2H vs '+oppL,hR,'Last '+Math.min(6,hR[1])+' meetings vs '+r.opp+' for '+tip);
   if(hT&&hT[1])h2html+=fmt('Total H2H vs '+oppL,hT,'All '+hT[1]+' regular-season meetings vs '+r.opp+' for '+tip);
  }else h2html=fmt('H2H vs '+oppL,h2,'Career logged games vs '+r.opp+' for '+tip);
- return `<div class="hr-row" aria-label="Hit rates vs ${tip}">${fmt('L5',M.l5,'Last 5 games this season vs '+tip)}${fmt('L10',M.l10,'Last 10 games this season vs '+tip)}${fmt('This season',M.season,'This season vs '+tip)}${fmt('Last season',M.last,'Last season vs '+tip)}${h2html}</div>`}
+ const hr=`<div class="hr-row" aria-label="Hit rates vs ${tip}">${fmt('L5',M.l5,'Last 5 games this season vs '+tip)}${fmt('L10',M.l10,'Last 10 games this season vs '+tip)}${fmt('This season',M.season,'This season vs '+tip)}${fmt('Last season',M.last,'Last season vs '+tip)}${h2html}</div>`;
+ // 2+ goal games (Jan 1, 2027): additive, Goals view only. Hidden when the new field is missing.
+ return hr+(k==='pG'&&r.pos!=='G'?mg2Line(H.pG&&H.pG.mg2,r):'')}
+function mg2Line(G,r){if(!G||typeof G!=='object')return '';
+ const ok=v=>Array.isArray(v)&&v.length>=2&&Number.isFinite(+v[0])&&Number.isFinite(+v[1])&&+v[1]>0;
+ const parts=[],tips=[];
+ const ov=G.opp&&typeof G.opp==='object'?G.opp[r.opp]:null;
+ const seg=t=>`<span class="mg2-seg">${t}</span>`;
+ if(r.opp&&ok(ov)){parts.push(seg(`<b>${+ov[0]} of ${+ov[1]}</b> vs ${esc(r.opp)}`));tips.push(`${+ov[0]} of ${+ov[1]} regular-season meetings vs ${r.opp} with 2+ goals`)}
+ if(ok(G.l10)){const n=+G.l10[1];parts.push(seg(`<b>${+G.l10[0]}</b> in last ${n}`));tips.push(`${+G.l10[0]} games with 2+ goals in the last ${n} games this season`)}
+ if(ok(G.season)){parts.push(seg(`<b>${+G.season[0]}</b> this season`));tips.push(`${+G.season[0]} games with 2+ goals in ${+G.season[1]} games this season`)}
+ if(!parts.length)return '';
+ return `<div class="hr-row mg2-row"><span class="hr-pill mg2-pill" title="${esc(tips.join(' · '))}">2+ goal games: ${parts.join(' · ')}</span></div>`}
 function bk(r,k){const m=bookOf(r,k),o=m&&m.lk?m.mine:mine(r,k),e=m&&m.fair!=null?Math.round((o-m.fair)*1000)/10:null,am=x=>x==null?'—':(x>0?'+':'')+x;
  return `<div class="ovb"><div><span>Sports Labs model chance</span><b>${pc(o)}</b></div><div><span>Book fair chance</span><b>${m&&m.fair!=null?pc(m.fair):'—'}</b></div><div><span>Best price</span><b>${m&&m.best!=null?am(m.best)+' <small>'+esc(m.book||'')+'</small>':'—'}</b></div><div><span>Edge</span><b class="${e==null?'':e>=0?'g':'r'}">${e==null?'—':(e>0?'+':'')+e.toFixed(1)+' pts'}</b></div>${m&&m.scr?`<em class="r"><b>Scratched</b></em>`:''}${m&&m.t?`<em>${m.pd?'Price at puck drop, ':''}${m.lk?'Locked when posted ':'Market as of '}${etT(m.t)}</em>`:''}${m&&m.gf?`<em class="r">⚠ ${esc(m.gf)}</em>`:''}</div>`}
 function mpBadges(r){

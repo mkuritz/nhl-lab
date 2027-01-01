@@ -119,7 +119,58 @@ def total_games(career, opp):
     return sorted(by_key.values(), key=lambda g: g["date"], reverse=True)
 
 
-def rates_for_player(p, career=None):
+def multi_goal(games, n=None):
+    """[games with 2+ goals, games] over the newest n games (all if n is None), or None if empty."""
+    rows = games if n is None else games[:n]
+    if not rows:
+        return None
+    return pair(sum(1 for r in rows if r["gas"][0] >= 2), len(rows))
+
+
+def multi_goal_block(p, log, prev, career):
+    """2+ goal games for the Goals view (skaters). Additive field "mg2" on pG:
+      l10:    2+ goal games in the last 10 games this season (fewer if the player has fewer)
+      season: 2+ goal games this season
+      opp:    {opponent: [2+ goal games, meetings]} over every regular-season meeting,
+              only when the career game-log cache is available for this player
+    """
+    out = {}
+    l10 = multi_goal(log, 10)
+    season = multi_goal(log)
+    if l10:
+        out["l10"] = l10
+    if season:
+        out["season"] = season
+    if career:
+        by_gid = {}
+        for g in career:
+            by_gid.setdefault(g.get("gid") or g["date"], g)
+        # Public logs can be newer than the cache; add any game the cache lacks (keyed by date).
+        dates = {g["date"] for g in by_gid.values()}
+        for r in (p.get("log") or []) + (p.get("logPrev") or []):
+            if r[1] not in dates:
+                by_gid.setdefault(r[0], parse_log(r))
+                dates.add(r[1])
+        games = list(by_gid.values())
+        h2h = p.get("h2h") or {}
+        opps = {g["opp"] for g in games if g.get("opp")}
+        opps |= {r["opp"] for r in log + prev if r.get("opp")}
+        opps |= set(h2h.keys())
+        opp_out = {}
+        for opp in sorted(opps):
+            if opp in ("ARI", "PHX") and "UTA" in opps:
+                continue
+            want = set(aliases(opp))
+            ms = [g for g in games if g.get("opp") in want]
+            v = multi_goal(ms)
+            if v:
+                opp_out[opp] = v
+        if opp_out:
+            out["opp"] = opp_out
+    return out
+
+
+def rates_for_player(p, career=None, multi=None):  # multi: (career_rows_or_None,) for skaters, None for goalies
     """career: parsed full-career regular-season rows from the engine cache, or None.
 
     Existing fields (including "h2h") are unchanged. Adds, per market:
@@ -164,6 +215,10 @@ def rates_for_player(p, career=None):
         if not rec["h2h"]:
             rec.pop("h2h")
         out[mk] = rec
+    if multi and "pG" in out:
+        mg = multi_goal_block(p, log, prev, multi[0])
+        if mg:
+            out["pG"]["mg2"] = mg
     return out
 
 
@@ -421,7 +476,9 @@ def main(data_dir=None, gl_cache=None):
             career = None
             if career_by_pid is not None and p.get("pos") != "G":
                 career = career_by_pid.get(key) or career_by_pid.get(pid)
-            players[key] = rates_for_player(p, career)
+            # 2+ goal games: skaters only. Opponent totals need this player's career cache rows.
+            multi = None if p.get("pos") == "G" else (career or None,)
+            players[key] = rates_for_player(p, career, multi)
 
         cov = coverage(players, data_dir)
         cov["player_files_without_logs"] = missing
