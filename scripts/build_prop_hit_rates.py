@@ -54,6 +54,14 @@ def parse_log(row):
     return {"date": row[1], "opp": row[3], "gas": (int(row[5] or 0), int(row[6] or 0), int(row[7] or 0))}
 
 
+def parse_cache(row):
+    # Engine career game-log cache, skaters only (11 fields):
+    # [gid, date, team, opp, H/R, g, a, s, ppg, toi, pm]. Goalie rows have 10 fields.
+    if not isinstance(row, (list, tuple)) or len(row) != 11:
+        return None
+    return {"gid": row[0], "date": row[1], "opp": row[3], "gas": (int(row[5] or 0), int(row[6] or 0), int(row[7] or 0))}
+
+
 def parse_trail(row):
     # [date, H/R, g, a, s, team]
     return {"date": row[0], "opp": None, "gas": (int(row[2] or 0), int(row[3] or 0), int(row[4] or 0)), "trail": True}
@@ -83,7 +91,41 @@ def h2h_games(log, log_prev, h2h, opp):
     return [by_date[d] for d in sorted(by_date, reverse=True)]
 
 
-def rates_for_player(p):
+def recent_games(log, log_prev, h2h, opp, career=None):
+    """The 6 most recent meetings vs opp (fewer if the player has fewer).
+
+    The public union (this season + last season logs + the 6-game trail) always
+    contains the 6 most recent meetings, so this works without the career cache.
+    """
+    games = h2h_games(log, log_prev, h2h, opp)
+    if career:
+        want = set(aliases(opp))
+        seen = {g["date"] for g in games}
+        for g in career:
+            if g["opp"] in want and g["date"] not in seen:
+                games.append(g)
+                seen.add(g["date"])
+        games.sort(key=lambda g: g["date"], reverse=True)
+    return games[:6]
+
+
+def total_games(career, opp):
+    """Every cached regular-season meeting vs opp (alias-aware), newest first."""
+    want = set(aliases(opp))
+    by_key = {}
+    for g in career or []:
+        if g["opp"] in want:
+            by_key.setdefault(g.get("gid") or g["date"], g)
+    return sorted(by_key.values(), key=lambda g: g["date"], reverse=True)
+
+
+def rates_for_player(p, career=None):
+    """career: parsed full-career regular-season rows from the engine cache, or None.
+
+    Existing fields (including "h2h") are unchanged. Adds, per market:
+      h2h_recent: last 6 meetings vs each opponent (same hit rule as h2h)
+      h2h_total:  every meeting vs each opponent, only when the career cache is given
+    """
     log = [parse_log(r) for r in (p.get("log") or [])]
     prev = [parse_log(r) for r in (p.get("logPrev") or [])]
     h2h = p.get("h2h") or {}
@@ -95,7 +137,10 @@ def rates_for_player(p):
             "season": window_rate(log, pred),
             "last": window_rate(prev, pred),
             "h2h": {},
+            "h2h_recent": {},
         }
+        if career is not None:
+            rec["h2h_total"] = {}
         # Build H2H vs every opponent that appears in logs or the h2h dict.
         opps = {r["opp"] for r in log + prev if r.get("opp")}
         opps |= set(h2h.keys())
@@ -104,8 +149,18 @@ def rates_for_player(p):
                 continue  # fold into UTA below
             games = h2h_games(log, prev, h2h, opp)
             rec["h2h"][opp] = window_rate(games, pred)
+            rec["h2h_recent"][opp] = window_rate(recent_games(log, prev, h2h, opp, career), pred)
+            if career is not None:
+                rec["h2h_total"][opp] = window_rate(total_games(career, opp), pred)
         # Drop empty h2h keys
         rec["h2h"] = {k: v for k, v in rec["h2h"].items() if v}
+        rec["h2h_recent"] = {k: v for k, v in rec["h2h_recent"].items() if v}
+        if not rec["h2h_recent"]:
+            rec.pop("h2h_recent")
+        if career is not None:
+            rec["h2h_total"] = {k: v for k, v in rec["h2h_total"].items() if v}
+            if not rec["h2h_total"]:
+                rec.pop("h2h_total")
         if not rec["h2h"]:
             rec.pop("h2h")
         out[mk] = rec
@@ -314,8 +369,38 @@ def keep_or_write(path, new_obj, is_good, label):
     return False
 
 
-def main(data_dir=None):
+def load_career_cache(cache_dir):
+    """{pid: [parsed skater rows]} from the engine's private game-log cache, or None."""
+    if not cache_dir or not os.path.isdir(cache_dir):
+        return None
+    out = {}
+    for fn in os.listdir(cache_dir):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            c = load(os.path.join(cache_dir, fn))
+        except Exception:
+            continue
+        rows = []
+        for k, v in (c or {}).items():
+            if str(k).isdigit() and isinstance(v, list):
+                for r in v:
+                    pr = parse_cache(r)
+                    if pr:
+                        rows.append(pr)
+        if rows:
+            out[fn[:-5]] = rows
+    return out or None
+
+
+def main(data_dir=None, gl_cache=None):
     data_dir = os.path.abspath(data_dir or os.path.join(ROOT, "data"))
+    gl_cache = gl_cache or os.environ.get("NHL_GL_CACHE") or None
+    career_by_pid = load_career_cache(gl_cache)
+    if gl_cache and career_by_pid is None:
+        print("h2h total: career game-log cache not readable at", gl_cache, "- totals omitted, Recent still built")
+    elif career_by_pid is None:
+        print("h2h total: no career game-log cache given - totals omitted, Recent still built")
     players_dir = os.path.join(data_dir, "players")
     status = 0
 
@@ -332,7 +417,11 @@ def main(data_dir=None):
             if not (p.get("log") or p.get("logPrev") or p.get("h2h")):
                 missing += 1
                 continue
-            players[str(p.get("id") or pid)] = rates_for_player(p)
+            key = str(p.get("id") or pid)
+            career = None
+            if career_by_pid is not None and p.get("pos") != "G":
+                career = career_by_pid.get(key) or career_by_pid.get(pid)
+            players[key] = rates_for_player(p, career)
 
         cov = coverage(players, data_dir)
         cov["player_files_without_logs"] = missing
@@ -384,4 +473,9 @@ def main(data_dir=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import argparse
+    ap = argparse.ArgumentParser(description="NHL Lab prop hit rates (display only)")
+    ap.add_argument("--data-dir", default=None)
+    ap.add_argument("--gl-cache", default=None, help="engine data/cache/gl dir; enables Total H2H (env NHL_GL_CACHE)")
+    a = ap.parse_args()
+    sys.exit(main(a.data_dir, a.gl_cache))

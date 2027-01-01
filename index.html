@@ -329,7 +329,15 @@ function hrPills(r,k){const H=(D.hitRates||{})[r.pid]||(D.hitRates||{})[String(r
  const tip={pG:'1+ goals',pP:'1+ points',p3S:'3+ shots'}[k]||'this prop line';
  const fmt=(lab,v,title)=>{if(!v||!v[1])return `<span class="hr-pill" title="${esc(title)}">${lab} —</span>`;const [hits,gp]=v,pct=Math.round(100*hits/gp),cls=pct>=60?'hi':pct<=35?'lo':'';return `<span class="hr-pill ${cls}" title="${esc(title)}">${lab} <b>${hits}/${gp}</b> · ${pct}%</span>`};
  const h2=(M.h2h||{})[r.opp];
- return `<div class="hr-row" aria-label="Hit rates vs ${tip}">${fmt('L5',M.l5,'Last 5 games this season vs '+tip)}${fmt('L10',M.l10,'Last 10 games this season vs '+tip)}${fmt('This season',M.season,'This season vs '+tip)}${fmt('Last season',M.last,'Last season vs '+tip)}${fmt('H2H vs '+(r.opp||'opp'),h2,'Career logged games vs '+r.opp+' for '+tip)}</div>`}
+ const oppL=r.opp||'opp';
+ // Recent / Total H2H (Jan 1, 2027): additive. Without the new fields, render the original H2H pill unchanged.
+ const hR=(M.h2h_recent||{})[r.opp], hT=(M.h2h_total||{})[r.opp];
+ let h2html;
+ if(hR&&hR[1]){
+  h2html=fmt('Recent H2H vs '+oppL,hR,'Last '+Math.min(6,hR[1])+' meetings vs '+r.opp+' for '+tip);
+  if(hT&&hT[1])h2html+=fmt('Total H2H vs '+oppL,hT,'All '+hT[1]+' regular-season meetings vs '+r.opp+' for '+tip);
+ }else h2html=fmt('H2H vs '+oppL,h2,'Career logged games vs '+r.opp+' for '+tip);
+ return `<div class="hr-row" aria-label="Hit rates vs ${tip}">${fmt('L5',M.l5,'Last 5 games this season vs '+tip)}${fmt('L10',M.l10,'Last 10 games this season vs '+tip)}${fmt('This season',M.season,'This season vs '+tip)}${fmt('Last season',M.last,'Last season vs '+tip)}${h2html}</div>`}
 function bk(r,k){const m=bookOf(r,k),o=m&&m.lk?m.mine:mine(r,k),e=m&&m.fair!=null?Math.round((o-m.fair)*1000)/10:null,am=x=>x==null?'—':(x>0?'+':'')+x;
  return `<div class="ovb"><div><span>Sports Labs model chance</span><b>${pc(o)}</b></div><div><span>Book fair chance</span><b>${m&&m.fair!=null?pc(m.fair):'—'}</b></div><div><span>Best price</span><b>${m&&m.best!=null?am(m.best)+' <small>'+esc(m.book||'')+'</small>':'—'}</b></div><div><span>Edge</span><b class="${e==null?'':e>=0?'g':'r'}">${e==null?'—':(e>0?'+':'')+e.toFixed(1)+' pts'}</b></div>${m&&m.scr?`<em class="r"><b>Scratched</b></em>`:''}${m&&m.t?`<em>${m.pd?'Price at puck drop, ':''}${m.lk?'Locked when posted ':'Market as of '}${etT(m.t)}</em>`:''}${m&&m.gf?`<em class="r">⚠ ${esc(m.gf)}</em>`:''}</div>`}
 function mpBadges(r){
