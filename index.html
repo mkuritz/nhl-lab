@@ -143,7 +143,7 @@ main{margin-left:204px;max-width:1520px;padding:18px 24px 60px}
   .nhl-pmodal .hero,.nhl-pmodal .card,.nhl-chart-wrap{max-width:100%;min-width:0}
 }
 </style><script src="matchup-analyzer.js?v=1"></script><script src="tailcard.js?v=1"></script><script src="slip.js?v=4"></script><script src="https://sportslabshq.com/sl/sl.js?v=13" defer></script>
-<script src="https://sportslabshq.com/sl/sl-sports.js?v=2"></script><script src="/sl-neutral.js?v=2" defer></script></head><body>
+<script src="https://sportslabshq.com/sl/sl-sports.js?v=2"></script><script src="/sl-neutral.js?v=2" defer></script><script src="nhl-popup-prices.js?v=1" defer></script></head><body>
 <header><div class="top"><button id="mb" class="mb" onclick="document.body.classList.toggle('navopen')" aria-label="Menu">☰</button><div class="logo">NHL <span>Lab</span></div><a class="brand" href="https://sportslabshq.com/" title="Sports Labs">▲ Sports Labs</a><div class="seg" id="fmode"></div><div class="badge" id="badge">Loading…</div></div></header>
 <aside id="side"><nav id="nav"></nav></aside><div id="scrim" onclick="document.body.classList.remove('navopen')"></div><main id="app"><div class="card">Loading data…</div></main>
 <script>
@@ -246,6 +246,44 @@ let _slCtx=null;
 function slMatch(r,q){if(!q)return true;const s=q.toLowerCase().trim(),sn=nmk(q);if(!s)return true;return (r.name&&r.name.toLowerCase().includes(s))||(sn&&nmk(r.name).includes(sn))||(r.team&&r.team.toLowerCase().includes(s))||(r.opp&&r.opp.toLowerCase().includes(s))||(r.status_tag&&r.status_tag.toLowerCase().includes(s))}
 function slFilter(v){ls.set('slq',v||'');const el=document.getElementById('nhl-slate-lists');const clr=document.getElementById('nhl-sl-clr');if(clr)clr.style.display=v?'inline-flex':'none';if(el&&_slCtx)el.innerHTML=slLists(_slCtx.R,_slCtx.day,_slCtx.t,_slCtx.n,_slCtx.smode,v||'')}
 function slToggleUnp(){ls.set('slunp',ls.get('slunp','0')==='1'?'0':'1');const el=document.getElementById('nhl-slate-lists');if(el&&_slCtx)el.innerHTML=slLists(_slCtx.R,_slCtx.day,_slCtx.t,_slCtx.n,_slCtx.smode,ls.get('slq',''))}
+/* Injured / IR skaters on the goals list (preview, Jan 2 2027): skaters listed Out, Injured Reserve or LTIR are kept
+   off the slate by the engine, so they vanished even from the grayed-out area. This adds them, grayed out, in their own
+   block BELOW the existing grayed section, with a status tag and the model's would-be chance if they played.
+   They are never ranked among active skaters and never enter picks, edges or results. Display only. */
+function slInjuredRows(day,k){
+ const s=D.slate||{};
+ const listed=new Set([...(s.rows||[]),...(s.tagged_rows||[])].filter(r=>r.date===day).map(r=>String(r.pid)));
+ const dayTeams=new Set((D.games||[]).filter(g=>g.date===day).flatMap(g=>[g.home,g.away]));
+ const pos=ls.get('slpos','all');let gflt=ls.get('slgid','all');
+ const OUT=/^(out|injured reserve|long term injured reserve|ir|ltir|ir-lt)$/i;
+ const out=[];
+ for(const p of (D.players||[])){
+  if(!p||p.pos==='G'||!p.inj||listed.has(String(p.id)))continue;
+  const st=String(p.inj.status||'').trim();if(!OUT.test(st))continue;
+  const nx=p.next;if(!nx||nx.date!==day||!dayTeams.has(p.team))continue;
+  if(nx.opp&&!dayTeams.has(nx.opp))continue;
+  if(pos!=='all'&&(pos==='D'?p.pos!=='D':p.pos==='D'))continue;
+  if(gflt!=='all'&&String(nx.gid)!==String(gflt))continue;
+  const tag=/long term|^ltir$/i.test(st)?'LTIR':/^injured reserve$|^ir/i.test(st)?'IR':st;
+  out.push({pid:p.id,name:p.name,team:p.team,pos:p.pos,opp:nx.opp,home:!!nx.home,gid:nx.gid,date:nx.date,pG:nx.pG,pP:nx.pP,p3S:nx.p3S,xs:nx.xs,goalie:nx.goalie,status_tag:tag,inj_status:st,injured:true});
+ }
+ const v=r=>k==='pG'?r.pG:k==='pP'?r.pP:r.p3S;
+ return out.sort((a,b)=>cmpDesc(v(a),v(b))||String(a.name).localeCompare(String(b.name)));
+}
+function slToggleInj(){ls.set('slinj',ls.get('slinj','0')==='1'?'0':'1');const el=document.getElementById('nhl-slate-lists');if(el&&_slCtx)el.innerHTML=slLists(_slCtx.R,_slCtx.day,_slCtx.t,_slCtx.n,_slCtx.smode,ls.get('slq',''))}
+function slInjuredHTML(day,t,q){
+ const k={goals:'pG',pts:'pP',shots:'p3S'}[t];if(!k)return'';
+ const lab={goals:'to score if playing',pts:'for a point if playing',shots:'3+ shots if playing'}[t];
+ const qTrim=(q||'').trim();
+ const L=slInjuredRows(day,k).filter(r=>slMatch(r,qTrim));
+ if(!L.length)return'';
+ const showAll=!!qTrim||ls.get('slinj','0')==='1';
+ const lim=showAll?L.length:10;
+ const card=r=>`<div class="cand"><img loading="lazy" src="https://assets.nhle.com/mugs/nhl/latest/${r.pid}.png" onerror="this.style.visibility='hidden'" alt="">
+<div style="min-width:0;flex:1"><b>${pl(r.pid,r.name)}</b> <span class="m small">${esc(r.team)} ${esc(r.pos||'')} · ${r.home?'vs':'@'} ${esc(r.opp||'')}</span> <span class="pill stag-ir" title="${esc(r.inj_status)}">${esc(r.status_tag)}</span><div class="small m" style="margin-top:4px">Not playing · chance shown is the model's if he played${r.goalie?' · vs '+esc(r.goalie):''}</div></div><div class="pct">${r[k]==null?'—':pc(r[k])}<div class="small m">${esc(lab)}</div></div></div>`;
+ const tog=!qTrim&&L.length>10?`<button type="button" class="sl-toggle-pill" onclick="slToggleInj()">${showAll?'Show fewer (10)':'Show all injured ('+L.length+')'}</button>`:'';
+ return `<div class="sl-unp-head sl-inj-head"><h3 style="color:var(--m,#8b97b0)">Injured · not playing <span class="small m" style="font-weight:500">(${L.length} skaters · would-be chance if playing, highest ↓ · not ranked with active skaters)</span></h3>${tog}</div><div class="cand-grid np sl-inj">${L.slice(0,lim).map(card).join('')}</div>`;
+}
 function slLists(R,day,t,n,smode,q){
  const k={goals:'pG',pts:'pP',shots:'p3S'}[t],lab={goals:'to score',pts:'for a point',shots:'3+ shots'}[t];
  const cmp=(a,b)=>smode==='edge'?(cmpDesc(edgeOf(a,k),edgeOf(b,k))||cmpDesc(mine(a,k),mine(b,k))):smode==='xg'?(cmpDesc(xgOf(a,k),xgOf(b,k))||cmpDesc(mine(a,k),mine(b,k))):(cmpDesc(mine(a,k),mine(b,k))||cmpDesc(xgOf(a,k),xgOf(b,k)));
@@ -266,7 +304,7 @@ function slLists(R,day,t,n,smode,q){
  const sortNote=smode==='edge'&&!nEdge?'no book edge on this slate yet · falling back to probability':'('+((smode==='edge'?nEdge:L.length))+' skaters · '+sortLbl+')';
  if(qTrim){
   h+=`<div class="small m" style="margin-bottom:10px">Showing matches for <b style="color:var(--t)">"${esc(qTrim)}"</b> · ${LP.length} priced · ${LN.length} unpriced</div>`;
-  if(!LP.length&&!LN.length)return h+`<p class="small m">No skaters on this slate match "${esc(qTrim)}".</p>`;
+  if(!LP.length&&!LN.length){const inj=slInjuredHTML(day,t,qTrim);return h+(inj||`<p class="small m">No skaters on this slate match "${esc(qTrim)}".</p>`)}
  }
  const showAllUnp=!!qTrim||ls.get('slunp','0')==='1';
  const unpLimit=showAllUnp?LN.length:10;
@@ -290,6 +328,7 @@ function slLists(R,day,t,n,smode,q){
   }
  }
  if(smode==='edge'&&!nEdge)h+=`<p class="small m">Edge % needs a book price on this prop line. None are available for this slate yet, so the order matches probability.</p>`;
+ h+=slInjuredHTML(day,t,qTrim);
  return h;
 }
 function slTabs(R,day){const t=ls.get('sltab','pts'),n=+ls.get('sln',25),smode=ls.get('slsort','prob'),q=ls.get('slq','');const T=[['goals','Goals'],['pts','Points'],['shots','Shots'],['streaks','Streaks'],['hit','Results']];
@@ -517,7 +556,7 @@ function nhlPlayerChartHTML(p){
 window._rerenderPlayer=async function(id){
  const m=document.getElementById('nhl-pmodal-body');
  if(m&&document.getElementById('nhl-pmodal-backdrop')?.classList.contains('open')){
-  m.innerHTML=await player(id,true);sortable(m);try{linkNames(m)}catch(e){}nhlMuTabs(m,id);
+  m.innerHTML=await player(id,true);sortable(m);try{linkNames(m)}catch(e){}nhlMuTabs(m,id);try{window.NHLPopupPrices&&NHLPopupPrices.mount(m,id)}catch(e){}
  }else{route()}
 };
 window.openNhlPlayerModal=async function(id){
@@ -535,6 +574,7 @@ window.openNhlPlayerModal=async function(id){
  body.innerHTML=await player(id,true);
  sortable(body);try{linkNames(body)}catch(e){}
  nhlMuTabs(body,id);
+ try{window.NHLPopupPrices&&NHLPopupPrices.mount(body,id)}catch(e){}
 };
 /* Matchup tab inside the player profile modal (shared Matchup Analyzer component) */
 function nhlMuTabs(body,id){if(!window.SLMatchup||body.querySelector('.nhl-mu-tabs'))return;
@@ -798,7 +838,7 @@ async function shotlab(v,arg){if(!window.NHLShot)await new Promise(r=>{const sc=
 async function atgTab(){if(!window.NHLATG)await new Promise(r=>{const sc=document.createElement('script');sc.src='anytime-goal.js?v=2';sc.onload=sc.onerror=r;document.head.appendChild(sc)});if(!window.NHLATG)return '<div class="card m">The Anytime Goal Board is unavailable right now.</div>';setTimeout(()=>{const el=$('#atgbox');if(el)NHLATG(el,{D,pl})},0);return '<div id="atgbox" data-sl-public><div class="card m">Loading Anytime Goal Board…</div></div>'}
 /* shotlab hook: player profile link */const smLink=p=>p&&p.id?`<div class="filters">${p.pos==='G'?`<a class="pill" href="#goaliemap/${p.id}">🥅 Goalie Matchup map ›</a>`:`<a class="pill" href="#shotmap/${p.id}">🎯 Shot Map ›</a>`}</div>`:'';
 async function route(){if(!D.teams)return;const [v,arg,arg2]=(location.hash.slice(1)||'slate').split('/');document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='team'&&a.dataset.t===arg)));document.body.classList.remove('navopen');
-const el=$('#app');try{const html=(v==='goaliemap'||v==='shotmap')?await shotlab(v,arg):v==='player'?await player(arg):v==='team'?team(arg,arg2):v==='h2hboard'?await h2hboard():v==='watch'?await watch():v==='analyst'?await analyst():v==='live'?await liveTab():v==='swplive'?await swpLiveTab():v==='ppp'?await pppTab():v==='atg'?await atgTab():({slate,schedule,teams,players,war,h2h,goalies,method,hot,matchups,lines,news,fantasy}[v]||slate)();el.innerHTML=html;sortable(el);try{linkNames(el)}catch(e){}}catch(e){console.error(e);el.innerHTML='<div class="card r">Something went wrong rendering this view.</div>'}
+const el=$('#app');try{const html=(v==='goaliemap'||v==='shotmap')?await shotlab(v,arg):v==='player'?await player(arg):v==='team'?team(arg,arg2):v==='h2hboard'?await h2hboard():v==='watch'?await watch():v==='analyst'?await analyst():v==='live'?await liveTab():v==='swplive'?await swpLiveTab():v==='ppp'?await pppTab():v==='atg'?await atgTab():({slate,schedule,teams,players,war,h2h,goalies,method,hot,matchups,lines,news,fantasy}[v]||slate)();el.innerHTML=html;sortable(el);try{linkNames(el)}catch(e){}if(v==='player'){try{window.NHLPopupPrices&&NHLPopupPrices.mount(el,arg)}catch(e){}}}catch(e){console.error(e);el.innerHTML='<div class="card r">Something went wrong rendering this view.</div>'}
 if(v!==route._v)scrollTo(0,0);route._v=v}
 (async()=>{
 try{D.meta=await J('data/meta.json');$('#badge').textContent='Data updated '+D.meta.updatedET;
