@@ -249,27 +249,69 @@
 "name": "Michal Postava",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2027-01-02T10:01-05:00"
+"ts": "2027-01-02T11:01-05:00"
 },
 "2026020656|FLA": {
 "id": 8474593,
 "name": "Jacob Markstrom",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2027-01-02T10:01-05:00"
+"ts": "2027-01-02T11:01-05:00"
+},
+"2026020657|TBL": {
+"id": 8476883,
+"name": "Andrei Vasilevskiy",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2027-01-02T11:01-05:00"
+},
+"2026020658|OTT": {
+"id": 8476999,
+"name": "Linus Ullmark",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2027-01-02T11:01-05:00"
+},
+"2026020658|WSH": {
+"id": 8480313,
+"name": "Logan Thompson",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2027-01-02T11:01-05:00"
+},
+"2026020659|CAR": {
+"id": 8481611,
+"name": "Pyotr Kochetkov",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2027-01-02T11:01-05:00"
+},
+"2026020660|CBJ": {
+"id": 8482982,
+"name": "Jet Greaves",
+"source": "Team reports",
+"status": "Likely",
+"ts": "2027-01-02T11:01-05:00"
 },
 "2026020661|MIN": {
 "id": 8479406,
 "name": "Filip Gustavsson",
 "source": "Team reports",
 "status": "Confirmed",
-"ts": "2027-01-02T10:01-05:00"
+"ts": "2027-01-02T11:01-05:00"
+},
+"2026020662|WPG": {
+"id": 8482076,
+"name": "Nico Daws",
+"source": "Team reports",
+"status": "Confirmed",
+"ts": "2027-01-02T11:01-05:00"
 },
 "2026020668|NYI": {
 "id": 8478009,
 "name": "Ilya Sorokin",
 "source": "Team reports",
 "status": "Likely",
-"ts": "2027-01-02T10:01-05:00"
+"ts": "2027-01-02T11:01-05:00"
 }
 }
