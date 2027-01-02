@@ -84,12 +84,30 @@ ${c.profile&&/^\.\/#player\/\d+$/.test(c.profile)?`<div style="margin-top:10px">
 <div class="pan"><h4>Matchup</h4>${kv("Opponent shots allowed/gm",e.opp_shots_allowed_pg!=null?(+e.opp_shots_allowed_pg).toFixed(1):"&ndash;")}${g?kv("Goalie",esc(g.name)+" ("+esc(g.status)+")")+kv("Save % season / L10",(g.sv!=null?(+g.sv).toFixed(3):"&ndash;")+" / "+(g.l10_sv!=null?(+g.l10_sv).toFixed(3):"&ndash;")):kv("Goalie","unknown")}${kv("Status",esc(c.status))}</div>
 <div class="pan"><h4>Last 5</h4>${(e.last5||[]).map(x=>kv(esc(x.d)+" "+esc(x.o),esc(x.g)+" G &middot; "+esc(x.s)+" SOG")).join("")}</div></div>
 <div class="mt" style="margin-top:8px">No price is shown: we have no 3+ goals line, so this is a likelihood, not a value call. ${H.assumptions?"How the estimate is built: "+esc(H.assumptions):""}</div></div>`+rline}
+// PREVIEW Jan 2 2027 (late goalie changes, needs Michael's OK): show the Daily Slate's current starting goalie (slate.json goalies,
+// the same record the Daily Slate, Goalie Matchup and Shot Map use) instead of the goalie saved when High Hurdles / Hat-Trick Hammer
+// was built (10 AM / 5 PM). Display only: chances, grades and picks are not changed. Falls back to the saved goalie if the slate
+// cannot be loaded or has no row for that opponent.
+const E2N={LA:"LAK",NJ:"NJD",SJ:"SJS",TB:"TBL"};
+async function syncSlateGoalies(H){
+ let S=null;try{const r=await fetch("data/slate.json?t="+Date.now(),{cache:"no-store"});if(r.ok)S=await r.json()}catch(e){}
+ if(!S||!Array.isArray(S.goalies))return;
+ const byTeam={};for(const g of S.goalies){if(g.goalie)byTeam[(g.date||"")+"|"+g.team]=g}
+ const etDay=t=>{try{return new Date(t).toLocaleDateString("en-CA",{timeZone:"America/New_York"})}catch(e){return ""}};
+ const fix=(g,opp,start,slate)=>{if(!g)return;const t=E2N[opp]||opp;const s=byTeam[(slate||etDay(start))+"|"+t];if(!s)return;
+  const st=s.status==="Confirmed"?"confirmed starter":"projected starter";
+  if(g.name!==s.goalie){g.name=s.goalie;g.sv=s.sv??null;g.l10_sv=s.l10_sv??null;g.l10_gsax=s.l10_gsax??null}
+  g.status=st};
+ if(D&&Array.isArray(D.players))for(const p of D.players)fix(p.matchup&&p.matchup.goalie,p.opp,p.start,D.slate);
+ if(H&&H.candidate)fix(H.candidate.evidence&&H.candidate.evidence.goalie,H.candidate.opp,H.candidate.start,H.slate);
+}
 (async()=>{let H=null;try{const r=await fetch("https://betlab.sportslabshq.com/data/nhl_hat_trick_hammer.json?t="+Date.now(),{cache:"no-store"});if(r.ok)H=await r.json()}catch(e){}
 if(H&&H.updated&&(Date.now()-Date.parse(H.updated))>36*3600e3)H=Object.assign({},H,{candidate:null,reason:"Hat-Trick Hammer data is out of date; no pick shown."});
 if(H&&H.candidate&&Date.parse(H.candidate.start)<=Date.now()&&Date.now()-Date.parse(H.candidate.start)>6*3600e3)H=Object.assign({},H,{candidate:null,reason:"Today's pick posts at about 10 AM ET on game days."});
-hthRender(H)})();
+if(H)await syncSlateGoalies(H);hthRender(H)})();
 (async()=>{for(const u of["https://betlab.sportslabshq.com/data/nhl_high_hurdles_page.json","data/nhl_high_hurdles_page.json"]){try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){D=await r.json();break}}catch(e){}}
 if(!D){document.getElementById("list").innerHTML='<div class="empty">High Hurdles is unavailable right now.</div>';return}
+await syncSlateGoalies();
 document.getElementById("upd").textContent="Built "+et(D.updated);document.getElementById("foot").textContent="Slate "+D.slate+". Grades: "+Object.entries(D.bands).map(([k,v])=>k+" "+v).join(" · ")+". Display only.";draw();rec()})();
 </script>
 <script src="https://sportslabshq.com/sl/sl-sports.js?v=2"></script><script>window.SLNAV={key:"nhl-hh-sidebar",groups:[["NHL Lab",[["🏒 Lab home","./"],["🚧 High Hurdles","./high-hurdles.html","high-hurdles"],["📋 Game Script","./game-script.html","game-script"]]]]}</script><script src="side.js"></script><script src="https://sportslabshq.com/sl/sl.js?v=13" defer></script>
